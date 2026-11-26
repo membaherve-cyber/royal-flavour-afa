@@ -1,0 +1,81 @@
+:root {
+  /* Royal Flavors by Afah — Official Logo Palette */
+  --rf-ink: #14110F;
+  --rf-ink-2: #1E1916;
+  --rf-ink-3: #2B2420;
+  --rf-gold: #C99B35;
+  --rf-gold-600: #A87E22;
+  --rf-gold-200: #F4E4BC;
+  --rf-crimson: #C41E24;
+  --rf-crimson-700: #8F1217;
+  --rf-burgundy: #C41E24;
+  --rf-burgundy-700: #8F1217;
+  --rf-cream: #FCF9F4;
+  --rf-sand: #F5EFE4;
+  --rf-white: #FFFFFF;
+  --rf-text: #1A1613;
+  --rf-muted: #5E544B;
+  --rf-line: rgba(20, 17, 15, 0.12);
+  --rf-success: #2E7D4F;
+  --rf-danger: #C41E24;
+  --rf-whatsapp: #0F7A6C;
+
+  /* Type */
+  --rf-font-head: "Playfair Display", Georgia, serif;
+  --rf-font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --rf-fs-display: clamp(2.5rem, 1.5rem + 4.5vw, 5rem);
+  --rf-fs-h1: clamp(2.2rem, 1.4rem + 3.4vw, 4rem);
+  --rf-fs-h2: clamp(1.7rem, 1.2rem + 2.1vw, 2.75rem);
+  --rf-fs-h3: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+  --rf-fs-body: 1rem;
+  --rf-fs-small: 0.875rem;
+  --rf-lh-body: 1.65;
+  --rf-lh-head: 1.12;
+
+  /* Space (8-pt) */
+  --rf-s-1: 0.25rem;
+  --rf-s-2: 0.5rem;
+  --rf-s-3: 1rem;
+  --rf-s-4: 1.5rem;
+  --rf-s-5: 2rem;
+  --rf-s-6: 3rem;
+  --rf-s-7: 5rem;
+  --rf-s-8: 8rem;
+  --rf-section: clamp(4rem, 3rem + 5vw, 8rem);
+
+  /* Shape & depth */
+  --rf-radius-sm: 8px;
+  --rf-radius: 14px;
+  --rf-radius-lg: 24px;
+  --rf-radius-pill: 999px;
+  --rf-shadow-1: 0 1px 2px rgba(20, 17, 15, 0.06), 0 4px 12px rgba(20, 17, 15, 0.06);
+  --rf-shadow-2: 0 2px 4px rgba(20, 17, 15, 0.06), 0 16px 40px rgba(20, 17, 15, 0.12);
+  --rf-glass: rgba(20, 17, 15, 0.85);
+  --rf-glass-blur: 14px;
+
+  /* Motion */
+  --rf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --rf-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --rf-dur-1: 150ms;
+  --rf-dur-2: 250ms;
+  --rf-dur-3: 450ms;
+  --rf-dur-4: 700ms;
+
+  /* Layout */
+  --rf-container: 1180px;
+  --rf-container-wide: 1320px;
+  --rf-z-header: 50;
+  --rf-z-float: 60;
+  --rf-z-modal: 100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

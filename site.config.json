@@ -1,0 +1,88 @@
+{
+  "brand": {
+    "name": "Royal Flavour by AFA",
+    "shortName": "Royal Flavour",
+    "tagline": {
+      "fr": "Des saveurs royales pour vos plus beaux moments",
+      "en": "Royal flavours for your finest moments"
+    }
+  },
+  "contact": {
+    "phones": [
+      {
+        "label": "Principal",
+        "display": "+237 695 51 15 34",
+        "e164": "+237695511534"
+      },
+      {
+        "label": "Secondaire",
+        "display": "+237 677 91 58 00",
+        "e164": "+237677915800"
+      }
+    ],
+    "whatsapp": {
+      "number": "237695511534",
+      "confirmed": false
+    },
+    "email": "",
+    "address": {
+      "street": "",
+      "city": "",
+      "region": "",
+      "country": "Cameroun",
+      "lat": null,
+      "lng": null,
+      "mapsLink": "",
+      "mapEmbedUrl": ""
+    },
+    "hours": {
+      "fr": "",
+      "en": ""
+    }
+  },
+  "social": {
+    "facebook": "",
+    "instagram": "",
+    "tiktok": "",
+    "youtube": "",
+    "googleReviews": ""
+  },
+  "capacity": {
+    "min": 10,
+    "max": 1000
+  },
+  "site": {
+    "url": "",
+    "defaultLang": "fr",
+    "languages": ["fr", "en"]
+  },
+  "features": {
+    "whatsappFloat": true,
+    "stickyMobileBar": true,
+    "testimonials": false,
+    "map": false,
+    "gallery": true,
+    "english": true,
+    "analytics": false
+  },
+  "payments": {
+    "mode": "off",
+    "currency": "XAF",
+    "provider": "",
+    "depositNote": {
+      "fr": ""
+    }
+  },
+  "legal": {
+    "companyName": "",
+    "legalForm": "",
+    "rccm": "",
+    "niu": "",
+    "publisher": "",
+    "host": ""
+  },
+  "builder": {
+    "name": "Yahlogic International Ltd",
+    "showCredit": false
+  }
+}

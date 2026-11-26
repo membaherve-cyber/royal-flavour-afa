@@ -1,0 +1,72 @@
+{
+  "categories": [
+    "Tout",
+    "Mariages",
+    "Cocktails",
+    "Buffets",
+    "Entreprise",
+    "Plats"
+  ],
+  "items": [
+    {
+      "id": "mariage-buffet-01",
+      "category": "Mariages",
+      "src": "",
+      "alt": { "fr": "" },
+      "caption": { "fr": "Mariages — Table de réception dressée" },
+      "width": 1200,
+      "height": 900,
+      "placeholder": true
+    },
+    {
+      "id": "plat-ndole-01",
+      "category": "Plats",
+      "src": "",
+      "alt": { "fr": "" },
+      "caption": { "fr": "Plats — Spécialités camerounaises" },
+      "width": 1200,
+      "height": 900,
+      "placeholder": true
+    },
+    {
+      "id": "cocktail-entreprise-01",
+      "category": "Cocktails",
+      "src": "",
+      "alt": { "fr": "" },
+      "caption": { "fr": "Cocktails — Mises en bouche et verrines" },
+      "width": 1200,
+      "height": 900,
+      "placeholder": true
+    },
+    {
+      "id": "buffet-royal-01",
+      "category": "Buffets",
+      "src": "",
+      "alt": { "fr": "" },
+      "caption": { "fr": "Buffets — Mise en place complète" },
+      "width": 1200,
+      "height": 900,
+      "placeholder": true
+    },
+    {
+      "id": "entreprise-seminaire-01",
+      "category": "Entreprise",
+      "src": "",
+      "alt": { "fr": "" },
+      "caption": { "fr": "Entreprise — Pause et déjeuner de séminaire" },
+      "width": 1200,
+      "height": 900,
+      "placeholder": true
+    },
+    {
+      "id": "plat-poulet-dg-01",
+      "category": "Plats",
+      "src": "",
+      "alt": { "fr": "" },
+      "caption": { "fr": "Plats — Présentation à l'assiette" },
+      "width": 1200,
+      "height": 900,
+      "placeholder": true
+    }
+  ]
+}

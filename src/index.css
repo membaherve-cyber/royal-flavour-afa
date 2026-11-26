@@ -1,0 +1,295 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+:root {
+  --font-allura: "Allura", cursive;
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-open-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-poppins: "Poppins", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Royal Flavors by Afah — Official Logo Theme (Obsidian Black · Imperial Gold · Tomato Crimson · Ivory White) */
+  --rf-brand: #14110f;
+  --rf-brand-deep: #090706;
+  --rf-brand-soft: #2b2420;
+  --rf-surface-tint: #f5efe4;
+  --rf-gold-main: #c99b35;
+  --rf-gold-deep: #8e6816;
+  --rf-gold-tint: #fbf3df;
+  --rf-crimson-accent: #c41e24;
+  --rf-crimson-deep: #8f1217;
+  --rf-bg: #fcf9f4;
+  --rf-surface: #ffffff;
+  --rf-border: #e6dbc7;
+  --rf-text-main: #161311;
+  --rf-text-muted: #5e544b;
+  --rf-text-invert: #faf6ee;
+
+  --brand: var(--rf-brand);
+  --brand-dark: var(--rf-brand-deep);
+  --brand-soft: var(--rf-brand-soft);
+  --gold: var(--rf-gold-main);
+  --gold-deep: var(--rf-gold-deep);
+  --gold-tint: var(--rf-gold-tint);
+  --crimson: var(--rf-crimson-accent);
+  --text-body: var(--rf-text-muted);
+  --text-dark: var(--rf-text-main);
+  --text-light: var(--rf-text-invert);
+  --surface: var(--rf-surface);
+  --surface-muted: var(--rf-surface-tint);
+  --surface-counters: var(--rf-surface-tint);
+  --overlay: var(--rf-brand-deep);
+  --hero-fallback: var(--rf-brand);
+  --background: var(--rf-bg);
+  --foreground: var(--rf-text-muted);
+  --border: var(--rf-border);
+}
+
+/* Optional Logo Crimson & Gold Variant (inspired by the signature red tomato accent on the logo) */
+[data-rf-theme="crimson"] {
+  --rf-brand: #8f1217;
+  --rf-brand-deep: #4a080b;
+  --rf-brand-soft: #b81d24;
+  --rf-surface-tint: #f9f2ec;
+  --rf-gold-main: #d4a63f;
+  --rf-gold-deep: #8e6816;
+  --rf-gold-tint: #fcf3de;
+  --rf-bg: #fcf9f4;
+  --rf-surface: #ffffff;
+  --rf-border: #e8d9cb;
+  --rf-text-main: #1a1312;
+  --rf-text-muted: #665752;
+  --rf-text-invert: #faf6ee;
+}
+
+@layer base {
+  html {
+    background-color: var(--background);
+    font-family: var(--font-poppins);
+    color: var(--foreground);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    font-family: var(--font-poppins);
+    color: var(--foreground);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+    overflow-x: hidden;
+  }
+}
+
+.font-script {
+  font-family: var(--font-allura);
+}
+
+.font-serif {
+  font-family: var(--font-playfair);
+}
+
+.font-sans {
+  font-family: var(--font-open-sans);
+}
+
+.font-body {
+  font-family: var(--font-poppins);
+}
+
+/* Theme utility classes */
+.bg-background {
+  background-color: var(--background);
+}
+.bg-surface {
+  background-color: var(--surface);
+}
+.bg-surface-muted {
+  background-color: var(--surface-muted);
+}
+.bg-surface-counters {
+  background-color: var(--surface-counters);
+}
+.bg-brand {
+  background-color: var(--brand);
+}
+.bg-brand-dark {
+  background-color: var(--brand-dark);
+}
+.bg-gold {
+  background-color: var(--gold);
+}
+.bg-gold-tint {
+  background-color: var(--gold-tint);
+}
+.bg-crimson {
+  background-color: var(--crimson);
+}
+.bg-overlay\/25 {
+  background-color: color-mix(in srgb, var(--overlay) 25%, transparent);
+}
+.bg-overlay\/35 {
+  background-color: color-mix(in srgb, var(--overlay) 35%, transparent);
+}
+.bg-overlay\/60 {
+  background-color: color-mix(in srgb, var(--overlay) 60%, transparent);
+}
+.bg-overlay\/70 {
+  background-color: color-mix(in srgb, var(--overlay) 70%, transparent);
+}
+.bg-background\/85 {
+  background-color: color-mix(in srgb, var(--background) 85%, transparent);
+}
+.bg-surface\/70 {
+  background-color: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+.bg-brand-dark\/70 {
+  background-color: color-mix(in srgb, var(--brand-dark) 70%, transparent);
+}
+.bg-brand-dark\/80 {
+  background-color: color-mix(in srgb, var(--brand-dark) 80%, transparent);
+}
+.bg-brand\/80 {
+  background-color: color-mix(in srgb, var(--brand) 80%, transparent);
+}
+
+.text-brand {
+  color: var(--brand);
+}
+.text-gold {
+  color: var(--gold);
+}
+.text-gold-deep {
+  color: var(--gold-deep);
+}
+.text-crimson {
+  color: var(--crimson);
+}
+.text-text-dark {
+  color: var(--text-dark);
+}
+.text-text-light {
+  color: var(--text-light);
+}
+
+.border-border {
+  border-color: var(--border);
+}
+.border-gold {
+  border-color: var(--gold);
+}
+.border-t-gold {
+  border-top-color: var(--gold);
+}
+
+/* Signature component classes */
+.section-title {
+  font-family: var(--font-allura);
+  color: var(--brand);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.section-title-light {
+  font-family: var(--font-allura);
+  color: var(--text-light);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.rule-gold {
+  background: linear-gradient(90deg, transparent, var(--gold), var(--crimson), var(--gold), transparent);
+  border: 0;
+  width: 96px;
+  height: 1.5px;
+  margin-inline: auto;
+}
+
+.container-1232 {
+  width: 100%;
+  max-width: 1232px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.btn-voir-plus {
+  background: var(--brand);
+  color: var(--text-light);
+  font-family: var(--font-open-sans);
+  border: 1.6px solid var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 6px 0 0 var(--gold-deep), 0 10px 14px -4px rgba(15, 11, 8, 0.45);
+  border-radius: 0;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 24px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: transform 0.12s, box-shadow 0.12s, background 0.4s, border-color 0.4s;
+  display: inline-flex;
+  position: relative;
+  transform: translateY(0);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-voir-plus:hover {
+  background: var(--crimson);
+  border-color: var(--gold);
+  box-shadow: 0 8px 0 0 var(--gold), 0 14px 18px -4px rgba(196, 30, 36, 0.35);
+  transform: translateY(-2px);
+}
+
+.btn-voir-plus:active {
+  box-shadow: 0 1px 0 0 var(--gold-deep), 0 2px 4px -1px rgba(15, 11, 8, 0.4);
+  transform: translateY(5px);
+}
+
+.btn-voir-plus:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.btn-voir-plus > span {
+  white-space: pre;
+  display: inline-block;
+}
+
+.btn-voir-plus:hover > span {
+  animation: 0.5s btn-char-hop;
+  animation-delay: calc(var(--i) * 35ms);
+}
+
+@keyframes btn-char-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes fade-in-down {
+  0% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-down {
+  animation: 0.8s ease-out both fade-in-down;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-voir-plus:hover > span {
+    animation: none;
+  }
+  .animate-fade-in-down {
+    animation: none;
+  }
+}

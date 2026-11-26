@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /paiement
+Disallow: /merci
+Disallow: /_styleguide
+
+Sitemap: /sitemap.xml

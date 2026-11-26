@@ -1,0 +1,80 @@
+{
+  "events": [
+    {
+      "id": "prive",
+      "slug": "evenements-prives",
+      "cardTitle": { "fr": "Événements privés" },
+      "cardText": { "fr": "Faites de vos moments de famille des souvenirs savoureux." },
+      "title": { "fr": "Traiteur pour mariages et événements privés" },
+      "intro": { "fr": "Mariage, anniversaire, baptême, communion ou repas en famille : nous composons une réception chaleureuse, à votre image." },
+      "helperText": { "fr": "Dites-nous le nombre d'invités et le style de réception, nous proposons la formule adaptée." },
+      "ctaLabel": { "fr": "Devis événement privé" },
+      "subtypes": [
+        { "id": "mariage", "label": { "fr": "Mariage" } },
+        { "id": "anniversaire", "label": { "fr": "Anniversaire" } },
+        { "id": "bapteme", "label": { "fr": "Baptême" } },
+        { "id": "communion", "label": { "fr": "Communion" } },
+        { "id": "repas-famille", "label": { "fr": "Repas en famille" } }
+      ],
+      "handles": [
+        { "fr": "Menu camerounais, africain, européen ou mixte" },
+        { "fr": "Mise en place du buffet ou service à table" },
+        { "fr": "Livraison sur le lieu de votre réception" },
+        { "fr": "Équipe de service sur place" },
+        { "fr": "Location de matériel selon vos besoins" }
+      ],
+      "suggestedFormules": ["buffet-royal", "service-table", "cle-en-main"],
+      "image": "assets/img/events/evenements-prives.webp",
+      "placeholder": true
+    },
+    {
+      "id": "pro",
+      "slug": "evenements-professionnels",
+      "cardTitle": { "fr": "Événements professionnels" },
+      "cardText": { "fr": "Impressionnez vos équipes, vos clients et vos partenaires." },
+      "title": { "fr": "Traiteur pour séminaires, cocktails et événements d'entreprise" },
+      "intro": { "fr": "Séminaire, lancement de produit, cocktail d'entreprise, gala ou arbre de Noël : une prestation fiable et élégante qui valorise votre image." },
+      "helperText": { "fr": "Dites-nous vos horaires, le format souhaité et le nombre de participants : nous adaptons notre organisation." },
+      "ctaLabel": { "fr": "Devis événement professionnel" },
+      "subtypes": [
+        { "id": "seminaire", "label": { "fr": "Séminaire" } },
+        { "id": "lancement", "label": { "fr": "Lancement de produit" } },
+        { "id": "cocktail-entreprise", "label": { "fr": "Cocktail d'entreprise" } },
+        { "id": "gala", "label": { "fr": "Gala" } },
+        { "id": "arbre-noel", "label": { "fr": "Arbre de Noël" } }
+      ],
+      "handles": [
+        { "fr": "Repas et cocktails pour vos équipes et vos invités" },
+        { "fr": "Livraison ponctuelle ou régulière" },
+        { "fr": "Service sur place" },
+        { "fr": "Organisation adaptée à vos horaires" }
+      ],
+      "suggestedFormules": ["cocktail", "entreprise-livraison", "service-table"],
+      "image": "assets/img/events/evenements-professionnels.webp",
+      "placeholder": true
+    },
+    {
+      "id": "asso",
+      "slug": "evenements-associatifs",
+      "cardTitle": { "fr": "Événements associatifs & publics" },
+      "cardText": { "fr": "Réunissez votre communauté autour d'un repas à la hauteur de l'occasion." },
+      "title": { "fr": "Traiteur pour banquets, fêtes et réceptions officielles" },
+      "intro": { "fr": "Banquet, fête de fin d'année ou réception officielle : nous servir de grandes tablées est notre quotidien, jusqu'à 1 000 invités." },
+      "helperText": { "fr": "Pour les réceptions de grande envergure, nous dimensionnons la logistique, le service et le matériel à votre événement." },
+      "ctaLabel": { "fr": "Devis événement associatif" },
+      "subtypes": [
+        { "id": "banquet", "label": { "fr": "Banquet" } },
+        { "id": "fete-fin-annee", "label": { "fr": "Fête de fin d'année" } },
+        { "id": "reception-officielle", "label": { "fr": "Réception officielle" } }
+      ],
+      "handles": [
+        { "fr": "Menus pour grands groupes" },
+        { "fr": "Logistique et service adaptés au nombre d'invités" },
+        { "fr": "Livraison et matériel" }
+      ],
+      "suggestedFormules": ["buffet-royal", "cle-en-main", "service-table"],
+      "image": "assets/img/events/evenements-associatifs.webp",
+      "placeholder": true
+    }
+  ]
+}

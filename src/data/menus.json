@@ -1,0 +1,563 @@
+{
+  "courses": [
+    "entree",
+    "plat",
+    "accompagnement",
+    "mise-en-bouche",
+    "dessert",
+    "boisson"
+  ],
+  "courseLabels": {
+    "entree": { "fr": "Entrées", "en": "Starters" },
+    "plat": { "fr": "Plats", "en": "Main courses" },
+    "accompagnement": { "fr": "Accompagnements", "en": "Sides" },
+    "mise-en-bouche": { "fr": "Mises en bouche", "en": "Bites & starters" },
+    "dessert": { "fr": "Desserts", "en": "Desserts" },
+    "boisson": { "fr": "Boissons", "en": "Beverages" }
+  },
+  "cuisines": [
+    {
+      "id": "camerounaise",
+      "title": {
+        "fr": "Cuisine camerounaise",
+        "en": "Cameroonian cuisine"
+      },
+      "intro": {
+        "fr": "Des saveurs de chez nous, mijotées et partagées : l'âme de la réception camerounaise.",
+        "en": "Home-style flavours simmered and shared: the soul of Cameroonian hospitality."
+      },
+      "items": [
+        {
+          "id": "ndole",
+          "course": "plat",
+          "name": { "fr": "Ndolé" },
+          "description": {
+            "fr": "Feuilles de ndolé mijotées aux arachides, avec viande, crevettes ou poisson fumé."
+          },
+          "tags": ["signature"],
+          "image": "assets/img/menu/ndole.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "poulet-dg",
+          "course": "plat",
+          "name": { "fr": "Poulet DG" },
+          "description": {
+            "fr": "Poulet sauté aux légumes et au plantain mûr, un grand classique de fête."
+          },
+          "tags": ["signature"],
+          "image": "assets/img/menu/poulet-dg.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "eru-waterfufu",
+          "course": "plat",
+          "name": { "fr": "Eru & waterfufu" },
+          "description": {
+            "fr": "Feuilles d'eru cuisinées à l'huile de palme, servies avec du waterfufu."
+          },
+          "tags": [],
+          "image": "assets/img/menu/eru-waterfufu.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "koki",
+          "course": "plat",
+          "name": { "fr": "Koki" },
+          "description": {
+            "fr": "Pâte de haricots parfumée, cuite à la vapeur, servie avec du plantain."
+          },
+          "tags": [],
+          "image": "assets/img/menu/koki.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "okok",
+          "course": "plat",
+          "name": { "fr": "Okok" },
+          "description": {
+            "fr": "Feuilles d'okok aux arachides, relevées et onctueuses."
+          },
+          "tags": [],
+          "image": "assets/img/menu/okok.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "mbongo-tchobi",
+          "course": "plat",
+          "name": { "fr": "Mbongo tchobi" },
+          "description": {
+            "fr": "Sauce noire épicée aux épices du pays, avec poisson ou viande."
+          },
+          "tags": [],
+          "image": "assets/img/menu/mbongo-tchobi.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "poisson-braise",
+          "course": "plat",
+          "name": { "fr": "Poisson braisé" },
+          "description": {
+            "fr": "Poisson grillé aux épices, accompagné de bâton de manioc et de piment."
+          },
+          "tags": ["signature"],
+          "image": "assets/img/menu/poisson-braise.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "poulet-braise",
+          "course": "plat",
+          "name": { "fr": "Poulet braisé" },
+          "description": {
+            "fr": "Poulet mariné puis grillé, parfumé et doré."
+          },
+          "tags": [],
+          "image": "assets/img/menu/poulet-braise.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "porc-braise",
+          "course": "plat",
+          "name": { "fr": "Porc braisé" },
+          "description": {
+            "fr": "Porc mariné et grillé, tendre et savoureux."
+          },
+          "tags": [],
+          "image": "assets/img/menu/porc-braise.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "sauce-gombo",
+          "course": "plat",
+          "name": { "fr": "Sauce gombo" },
+          "description": {
+            "fr": "Sauce gombo veloutée, à associer à vos accompagnements préférés."
+          },
+          "tags": [],
+          "image": "assets/img/menu/sauce-gombo.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "beignets-haricots",
+          "course": "mise-en-bouche",
+          "name": { "fr": "Beignets de haricots" },
+          "description": {
+            "fr": "Petits beignets dorés de haricots, croquants dehors, moelleux dedans."
+          },
+          "tags": [],
+          "image": "assets/img/menu/beignets-haricots.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "soya",
+          "course": "mise-en-bouche",
+          "name": { "fr": "Brochettes de bœuf (soya)" },
+          "description": {
+            "fr": "Brochettes de bœuf grillées aux épices, idéales pour l'apéritif."
+          },
+          "tags": [],
+          "image": "assets/img/menu/soya.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "plantain-frit",
+          "course": "accompagnement",
+          "name": { "fr": "Plantain mûr frit" },
+          "description": {
+            "fr": "Rondelles de plantain mûr dorées, douces et caramélisées."
+          },
+          "tags": [],
+          "image": "assets/img/menu/plantain-frit.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "miondo-bobolo",
+          "course": "accompagnement",
+          "name": { "fr": "Miondo & bobolo" },
+          "description": {
+            "fr": "Bâtons de manioc, parfaits avec vos sauces."
+          },
+          "tags": [],
+          "image": "assets/img/menu/miondo-bobolo.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "igname-macabo",
+          "course": "accompagnement",
+          "name": { "fr": "Igname & macabo" },
+          "description": {
+            "fr": "Tubercules cuits à la vapeur, simples et généreux."
+          },
+          "tags": [],
+          "image": "assets/img/menu/igname-macabo.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "puff-puff",
+          "course": "dessert",
+          "name": { "fr": "Puff-puff" },
+          "description": {
+            "fr": "Beignets moelleux et dorés, servis tièdes."
+          },
+          "tags": [],
+          "image": "assets/img/menu/puff-puff.webp",
+          "placeholder": true,
+          "validated": false
+        }
+      ]
+    },
+    {
+      "id": "africaine",
+      "title": {
+        "fr": "Cuisine africaine",
+        "en": "African cuisine"
+      },
+      "intro": {
+        "fr": "Un tour d'Afrique dans l'assiette, des grandes classiques de l'Ouest aux saveurs partagées sur tout le continent.",
+        "en": "A culinary tour across Africa, from West African classics to flavours shared across the continent."
+      },
+      "items": [
+        {
+          "id": "riz-jollof",
+          "course": "plat",
+          "name": { "fr": "Riz jollof" },
+          "description": {
+            "fr": "Riz cuit dans une sauce tomate relevée, star des grandes tablées."
+          },
+          "tags": ["signature"],
+          "image": "assets/img/menu/riz-jollof.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "yassa-poulet",
+          "course": "plat",
+          "name": { "fr": "Poulet yassa" },
+          "description": {
+            "fr": "Poulet mariné au citron et aux oignons fondants."
+          },
+          "tags": [],
+          "image": "assets/img/menu/yassa-poulet.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "thieboudienne",
+          "course": "plat",
+          "name": { "fr": "Thieboudienne" },
+          "description": {
+            "fr": "Riz au poisson et aux légumes, plat de partage par excellence."
+          },
+          "tags": [],
+          "image": "assets/img/menu/thieboudienne.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "mafe",
+          "course": "plat",
+          "name": { "fr": "Mafé" },
+          "description": {
+            "fr": "Ragoût onctueux à la sauce d'arachide, avec viande au choix."
+          },
+          "tags": [],
+          "image": "assets/img/menu/mafe.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "attieke-poisson",
+          "course": "plat",
+          "name": { "fr": "Attiéké & poisson braisé" },
+          "description": {
+            "fr": "Semoule de manioc fine, poisson grillé, oignons et piment."
+          },
+          "tags": [],
+          "image": "assets/img/menu/attieke-poisson.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "egusi",
+          "course": "plat",
+          "name": { "fr": "Egusi" },
+          "description": {
+            "fr": "Sauce aux graines de courge, riche et savoureuse."
+          },
+          "tags": [],
+          "image": "assets/img/menu/egusi.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "suya",
+          "course": "mise-en-bouche",
+          "name": { "fr": "Suya" },
+          "description": {
+            "fr": "Brochettes épicées à l'arachide, grillées à la flamme."
+          },
+          "tags": [],
+          "image": "assets/img/menu/suya.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "alloco",
+          "course": "accompagnement",
+          "name": { "fr": "Alloco" },
+          "description": {
+            "fr": "Bananes plantains frites, dorées et fondantes."
+          },
+          "tags": [],
+          "image": "assets/img/menu/alloco.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "bissap",
+          "course": "boisson",
+          "name": { "fr": "Jus de bissap" },
+          "description": {
+            "fr": "Boisson fraîche à l'hibiscus, parfumée et acidulée."
+          },
+          "tags": [],
+          "image": "assets/img/menu/bissap.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "gingembre",
+          "course": "boisson",
+          "name": { "fr": "Jus de gingembre" },
+          "description": {
+            "fr": "Boisson tonique et relevée, servie bien fraîche."
+          },
+          "tags": [],
+          "image": "assets/img/menu/gingembre.webp",
+          "placeholder": true,
+          "validated": false
+        }
+      ]
+    },
+    {
+      "id": "europeenne",
+      "title": {
+        "fr": "Cuisine européenne",
+        "en": "European cuisine"
+      },
+      "intro": {
+        "fr": "Des recettes classiques et raffinées pour vos réceptions élégantes, galas et repas à l'assiette.",
+        "en": "Classic, refined recipes for elegant receptions, galas and plated dining."
+      },
+      "items": [
+        {
+          "id": "poulet-roti",
+          "course": "plat",
+          "name": { "fr": "Poulet rôti aux herbes" },
+          "description": {
+            "fr": "Poulet doré au four, parfumé aux herbes."
+          },
+          "tags": [],
+          "image": "assets/img/menu/poulet-roti.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "filet-boeuf",
+          "course": "plat",
+          "name": { "fr": "Filet de bœuf, sauce au poivre" },
+          "description": {
+            "fr": "Filet tendre nappé d'une sauce crémeuse au poivre."
+          },
+          "tags": ["signature"],
+          "image": "assets/img/menu/filet-boeuf.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "poisson-creme",
+          "course": "plat",
+          "name": { "fr": "Filet de poisson, sauce crème-citron" },
+          "description": {
+            "fr": "Filet de poisson cuit avec soin, sauce onctueuse au citron."
+          },
+          "tags": [],
+          "image": "assets/img/menu/poisson-creme.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "lasagnes",
+          "course": "plat",
+          "name": { "fr": "Lasagnes" },
+          "description": {
+            "fr": "Pâtes gratinées, viande et sauce tomate, généreuses."
+          },
+          "tags": [],
+          "image": "assets/img/menu/lasagnes.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "gratin",
+          "course": "accompagnement",
+          "name": { "fr": "Gratin dauphinois" },
+          "description": {
+            "fr": "Pommes de terre fondantes, gratinées à la crème."
+          },
+          "tags": [],
+          "image": "assets/img/menu/gratin.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "riz-pilaf",
+          "course": "accompagnement",
+          "name": { "fr": "Riz pilaf" },
+          "description": {
+            "fr": "Riz parfumé, souple et léger."
+          },
+          "tags": [],
+          "image": "assets/img/menu/riz-pilaf.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "legumes-rotis",
+          "course": "accompagnement",
+          "name": { "fr": "Légumes rôtis" },
+          "description": {
+            "fr": "Sélection de légumes de saison rôtis au four."
+          },
+          "tags": [],
+          "image": "assets/img/menu/legumes-rotis.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "salade-composee",
+          "course": "entree",
+          "name": { "fr": "Salade composée" },
+          "description": {
+            "fr": "Salade fraîche et colorée, assaisonnement maison."
+          },
+          "tags": [],
+          "image": "assets/img/menu/salade-composee.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "verrines",
+          "course": "entree",
+          "name": { "fr": "Verrines salées" },
+          "description": {
+            "fr": "Petites verrines fraîches, pour démarrer le repas avec élégance."
+          },
+          "tags": [],
+          "image": "assets/img/menu/verrines.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "samoussas",
+          "course": "mise-en-bouche",
+          "name": { "fr": "Samoussas" },
+          "description": {
+            "fr": "Petits triangles croustillants, farcis et dorés."
+          },
+          "tags": [],
+          "image": "assets/img/menu/samoussas.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "nems",
+          "course": "mise-en-bouche",
+          "name": { "fr": "Nems" },
+          "description": {
+            "fr": "Petits rouleaux croustillants à partager."
+          },
+          "tags": [],
+          "image": "assets/img/menu/nems.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "plateau-charcuterie",
+          "course": "entree",
+          "name": { "fr": "Plateau de charcuterie" },
+          "description": {
+            "fr": "Sélection de charcuteries pour accueillir vos invités."
+          },
+          "tags": [],
+          "image": "assets/img/menu/plateau-charcuterie.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "salade-fruits",
+          "course": "dessert",
+          "name": { "fr": "Salade de fruits" },
+          "description": {
+            "fr": "Fruits frais de saison, légère et colorée."
+          },
+          "tags": [],
+          "image": "assets/img/menu/salade-fruits.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "verrines-sucrees",
+          "course": "dessert",
+          "name": { "fr": "Verrines sucrées" },
+          "description": {
+            "fr": "Desserts en verrine, gourmands et faciles à servir."
+          },
+          "tags": [],
+          "image": "assets/img/menu/verrines-sucrees.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "gateaux",
+          "course": "dessert",
+          "name": { "fr": "Gâteaux & pièces sucrées" },
+          "description": {
+            "fr": "Gâteaux et douceurs pour conclure votre repas."
+          },
+          "tags": [],
+          "image": "assets/img/menu/gateaux.webp",
+          "placeholder": true,
+          "validated": false
+        },
+        {
+          "id": "jus-fruits",
+          "course": "boisson",
+          "name": { "fr": "Jus de fruits" },
+          "description": {
+            "fr": "Jus de fruits variés, servis bien frais."
+          },
+          "tags": [],
+          "image": "assets/img/menu/jus-fruits.webp",
+          "placeholder": true,
+          "validated": false
+        }
+      ]
+    }
+  ]
+}

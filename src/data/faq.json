@@ -1,0 +1,89 @@
+{
+  "faq": [
+    {
+      "id": "f1",
+      "category": { "fr": "Général" },
+      "q": { "fr": "Pour combien d'invités organisez-vous des événements ?" },
+      "a": { "fr": "Nous accueillons des événements de 10 à 1 000 invités." },
+      "validated": false
+    },
+    {
+      "id": "f2",
+      "category": { "fr": "Général" },
+      "q": { "fr": "Quels types d'événements prenez-vous en charge ?" },
+      "a": { "fr": "Événements privés (mariage, anniversaire, baptême, communion, repas en famille), professionnels (séminaire, lancement de produit, cocktail d'entreprise, gala, arbre de Noël) et associatifs ou publics (banquet, fête de fin d'année, réception officielle)." },
+      "validated": false
+    },
+    {
+      "id": "f3",
+      "category": { "fr": "Menus" },
+      "q": { "fr": "Quelles cuisines proposez-vous ?" },
+      "a": { "fr": "Cuisine camerounaise, africaine et européenne. Vous pouvez les associer dans un même menu." },
+      "validated": false
+    },
+    {
+      "id": "f4",
+      "category": { "fr": "Devis" },
+      "q": { "fr": "Pourquoi vos menus n'affichent-ils pas de prix ?" },
+      "a": { "fr": "Chaque événement est unique (nombre d'invités, menu, lieu, niveau de service). Nous établissons donc un devis personnalisé à partir de votre demande." },
+      "validated": false
+    },
+    {
+      "id": "f5",
+      "category": { "fr": "Devis" },
+      "q": { "fr": "Comment demander un devis ?" },
+      "a": { "fr": "Remplissez le formulaire de devis, écrivez-nous sur WhatsApp, appelez-nous ou envoyez-nous un e-mail." },
+      "validated": false
+    },
+    {
+      "id": "f6",
+      "category": { "fr": "Devis" },
+      "q": { "fr": "Combien de temps à l'avance faut-il nous contacter ?" },
+      "a": { "fr": "Le plus tôt possible, dès que la date et le nombre d'invités sont connus, surtout pour les grands événements." },
+      "validated": false
+    },
+    {
+      "id": "f7",
+      "category": { "fr": "Services" },
+      "q": { "fr": "Proposez-vous la livraison ?" },
+      "a": { "fr": "Oui. Indiquez l'adresse de votre événement dans votre demande." },
+      "validated": false
+    },
+    {
+      "id": "f8",
+      "category": { "fr": "Services" },
+      "q": { "fr": "Assurez-vous le service sur place ?" },
+      "a": { "fr": "Oui, une équipe peut installer, servir et veiller au bon déroulement de votre réception." },
+      "validated": false
+    },
+    {
+      "id": "f9",
+      "category": { "fr": "Services" },
+      "q": { "fr": "Louez-vous du matériel ?" },
+      "a": { "fr": "Oui, nous proposons la location de matériel de réception." },
+      "validated": false
+    },
+    {
+      "id": "f10",
+      "category": { "fr": "Menus" },
+      "q": { "fr": "Pouvez-vous adapter le menu à des allergies ou à des préférences ?" },
+      "a": { "fr": "Parlez-nous de vos besoins (allergies, préférences, régimes) dans votre demande ; nous adaptons le menu dans la mesure du possible." },
+      "validated": false
+    },
+    {
+      "id": "f11",
+      "category": { "fr": "Réservation" },
+      "q": { "fr": "Comment confirmer ma réservation ?" },
+      "a": { "fr": "Après validation du devis, la réservation est confirmée selon les conditions précisées dans votre proposition." },
+      "validated": false
+    },
+    {
+      "id": "f12",
+      "category": { "fr": "Paiement" },
+      "q": { "fr": "Quels modes de paiement acceptez-vous ?" },
+      "a": { "fr": "Le paiement par Mobile Money (MTN, Orange) est prévu pour les acomptes." },
+      "requiresPaymentModule": true,
+      "validated": false
+    }
+  ]
+}
