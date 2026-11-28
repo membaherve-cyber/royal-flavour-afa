@@ -132,11 +132,11 @@ export const ContactPage: React.FC<{ onNavigate: (path: string) => void }> = ({
       />
 
       <main>
-        <section className="bg-background py-[56px] md:py-[90px]">
+        <section className="bg-background py-[44px] sm:py-[56px] md:py-[90px]">
           <div className="container-1232">
             {/* 3 Contact Info Cards matching /contact */}
-            <div className="grid gap-8 md:grid-cols-3">
-              <article className="flex flex-col items-center border border-border bg-surface p-8 text-center">
+            <div className="grid gap-6 md:grid-cols-3 md:gap-8">
+              <article className="flex flex-col items-center border border-border bg-surface p-6 text-center sm:p-8">
                 <MapPin className="size-8 text-brand" aria-hidden="true" />
                 <h2 className="mt-4 font-sans text-[20px] font-semibold text-brand">
                   {t('Zone d’intervention', 'Service Area')}
@@ -157,7 +157,7 @@ export const ContactPage: React.FC<{ onNavigate: (path: string) => void }> = ({
                 </div>
               </article>
 
-              <article className="flex flex-col items-center border border-border bg-surface p-8 text-center">
+              <article className="flex flex-col items-center border border-border bg-surface p-6 text-center sm:p-8">
                 <Mail className="size-8 text-brand" aria-hidden="true" />
                 <h2 className="mt-4 font-sans text-[20px] font-semibold text-brand">
                   {t('Contact & Devis', 'Contact & Quotes')}
@@ -179,7 +179,7 @@ export const ContactPage: React.FC<{ onNavigate: (path: string) => void }> = ({
                 </div>
               </article>
 
-              <article className="flex flex-col items-center border border-border bg-surface p-8 text-center">
+              <article className="flex flex-col items-center border border-border bg-surface p-6 text-center sm:p-8">
                 <Phone className="size-8 text-brand" aria-hidden="true" />
                 <h2 className="mt-4 font-sans text-[20px] font-semibold text-brand">
                   {t('Téléphone & WhatsApp', 'Phone & WhatsApp')}
@@ -220,7 +220,7 @@ export const ContactPage: React.FC<{ onNavigate: (path: string) => void }> = ({
             {/* Formulaire de contact */}
             <form
               onSubmit={handleSubmit}
-              className="mx-auto mt-16 max-w-[760px] border border-border bg-surface p-8"
+              className="mx-auto mt-12 max-w-[760px] border border-border bg-surface p-5 sm:mt-16 sm:p-8"
             >
               <h2 className="section-title text-center text-[32px]">
                 {t('Formulaire de contact', 'Contact Form')}
@@ -543,11 +543,11 @@ export const DevisWizardPage: React.FC<{
       />
 
       <main>
-        <section className="bg-background py-[56px] md:py-[90px]">
+        <section className="bg-background py-[44px] sm:py-[56px] md:py-[90px]">
           <div className="container-1232 max-w-[820px]">
             {/* Progress Header */}
-            <div className="mb-8 border border-border border-t-2 border-t-gold bg-surface p-6">
-              <div className="flex items-center justify-between font-serif text-[15px] uppercase text-brand mb-3">
+            <div className="mb-6 border border-border border-t-2 border-t-gold bg-surface p-4 sm:mb-8 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-serif text-[13px] uppercase text-brand mb-3 sm:text-[15px]">
                 <span aria-live="polite">
                   {t(`Étape ${step} sur 5`, `Step ${step} of 5`)} — {stepTitles[step - 1]}
                 </span>
@@ -564,7 +564,7 @@ export const DevisWizardPage: React.FC<{
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="border border-border border-t-2 border-t-gold bg-surface p-6 sm:p-10 space-y-6"
+              className="border border-border border-t-2 border-t-gold bg-surface p-5 sm:p-8 md:p-10 space-y-6"
             >
               <input
                 type="text"
@@ -578,7 +578,7 @@ export const DevisWizardPage: React.FC<{
 
               {step === 1 && (
                 <div className="space-y-6">
-                  <h2 className="section-title text-center text-[38px]">
+                  <h2 className="section-title text-center text-[30px] sm:text-[38px]">
                     1. Votre événement
                   </h2>
 
@@ -651,7 +651,7 @@ export const DevisWizardPage: React.FC<{
 
               {step === 2 && (
                 <div className="space-y-6">
-                  <h2 className="section-title text-center text-[38px]">
+                  <h2 className="section-title text-center text-[30px] sm:text-[38px]">
                     2. Date &amp; invités
                   </h2>
 
@@ -716,7 +716,7 @@ export const DevisWizardPage: React.FC<{
 
               {step === 3 && (
                 <div className="space-y-6">
-                  <h2 className="section-title text-center text-[38px]">
+                  <h2 className="section-title text-center text-[30px] sm:text-[38px]">
                     3. Vos envies
                   </h2>
 
@@ -775,14 +775,14 @@ export const DevisWizardPage: React.FC<{
 
                   {/* Selected Dishes */}
                   <div className="p-4 bg-surface-muted border border-border space-y-3">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-serif text-[15px] text-brand">
                         Plats sélectionnés ({selectedDishObjs.length})
                       </span>
                       <button
                         type="button"
                         onClick={() => setShowDishPicker((p) => !p)}
-                        className="text-xs font-semibold text-brand underline inline-flex items-center gap-1 cursor-pointer"
+                        className="min-h-[36px] text-xs font-semibold text-brand underline inline-flex items-center gap-1 cursor-pointer"
                       >
                         <Plus className="size-3.5" />
                         {showDishPicker ? 'Fermer la carte' : 'Choisir des plats'}
@@ -837,7 +837,7 @@ export const DevisWizardPage: React.FC<{
 
               {step === 4 && (
                 <div className="space-y-6">
-                  <h2 className="section-title text-center text-[38px]">
+                  <h2 className="section-title text-center text-[30px] sm:text-[38px]">
                     4. Détails &amp; Précisions
                   </h2>
                   <div>
@@ -868,7 +868,7 @@ export const DevisWizardPage: React.FC<{
 
               {step === 5 && (
                 <div className="space-y-6">
-                  <h2 className="section-title text-center text-[38px]">
+                  <h2 className="section-title text-center text-[30px] sm:text-[38px]">
                     5. Vos coordonnées
                   </h2>
 
@@ -979,19 +979,28 @@ export const DevisWizardPage: React.FC<{
                 </div>
               )}
 
-              <div className="pt-6 border-t border-border flex items-center justify-between gap-4">
+              <div className="pt-6 border-t border-border flex flex-col-reverse items-stretch justify-between gap-4 sm:flex-row sm:items-center">
                 {step > 1 ? (
-                  <HopButton text={t('Précédent', 'Previous')} onClick={handlePrev} />
+                  <HopButton
+                    text={t('Précédent', 'Previous')}
+                    onClick={handlePrev}
+                    className="w-full sm:w-auto"
+                  />
                 ) : (
-                  <div />
+                  <div className="hidden sm:block" />
                 )}
 
                 {step < 5 ? (
-                  <HopButton text={t('Suivant', 'Next')} onClick={handleNext} />
+                  <HopButton
+                    text={t('Suivant', 'Next')}
+                    onClick={handleNext}
+                    className="w-full sm:w-auto"
+                  />
                 ) : (
                   <HopButton
                     type="submit"
                     text={t('Envoyer ma demande', 'Submit quote request')}
+                    className="w-full sm:w-auto"
                   />
                 )}
               </div>
@@ -1042,16 +1051,16 @@ export const MerciPage: React.FC<{
       />
 
       <main>
-        <section className="bg-background py-[56px] md:py-[90px]">
+        <section className="bg-background py-[44px] sm:py-[56px] md:py-[90px]">
           <div className="container-1232 max-w-[680px]">
-            <div className="border border-border border-t-2 border-t-gold bg-surface p-8 text-center space-y-5">
+            <div className="border border-border border-t-2 border-t-gold bg-surface p-5 sm:p-8 text-center space-y-5">
               <CheckCircle2 className="size-12 text-brand mx-auto" />
-              <h2 className="section-title text-[42px]">
+              <h2 className="section-title text-[30px] sm:text-[42px]">
                 {t('Votre demande est bien reçue !', 'Your quote request has been received!')}
               </h2>
-              <p className="font-body text-[14px] text-text-dark">
-                {t('Votre référence : ', 'Your reference: ')}
-                <strong className="px-2.5 py-1 bg-brand text-gold font-mono">
+              <p className="font-body text-[14px] text-text-dark flex flex-wrap items-center justify-center gap-2">
+                <span>{t('Votre référence :', 'Your reference:')}</span>
+                <strong className="px-2.5 py-1 bg-brand text-gold font-mono break-all">
                   {refFromUrl}
                 </strong>
               </p>

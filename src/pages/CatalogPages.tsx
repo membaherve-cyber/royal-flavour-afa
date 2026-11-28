@@ -162,7 +162,7 @@ export const PrestationsPage: React.FC<{
 
       <main>
         {/* Top Packs Grid */}
-        <section className="bg-background py-[56px] md:py-[90px]">
+        <section className="bg-background py-[44px] sm:py-[56px] md:py-[90px]">
           <div className="container-1232">
             <p className="mx-auto max-w-[720px] text-center font-body text-[14px] leading-[22.4px] text-text-dark">
               {t(
@@ -171,14 +171,14 @@ export const PrestationsPage: React.FC<{
               )}
             </p>
 
-            <div className="mt-12 grid gap-8 lg:grid-cols-3">
+            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-8">
               {packs.map((pack) => (
                 <article
                   key={pack.id}
-                  className="flex flex-col justify-between border border-border border-t-2 border-t-gold bg-surface p-6 sm:p-8 shadow-xs"
+                  className="flex flex-col justify-between border border-border border-t-2 border-t-gold bg-surface p-5 sm:p-8 shadow-xs"
                 >
                   <div>
-                    <h3 className="section-title text-center text-[32px]">
+                    <h3 className="section-title text-center text-[28px] sm:text-[32px]">
                       {pack.title}
                     </h3>
                     <ul className="mt-4 space-y-2 font-body text-[14px] leading-[22.4px] text-text-dark">
@@ -207,17 +207,17 @@ export const PrestationsPage: React.FC<{
 
         {/* Services Section (Repas servi au buffet / Repas servi à table) */}
         <section
-          className="relative bg-cover bg-center bg-no-repeat py-[56px] md:py-[90px]"
+          className="relative bg-cover bg-center bg-no-repeat py-[44px] sm:py-[56px] md:py-[90px]"
           style={{ backgroundImage: `url(${SOURCE_IMAGES.prestationsPacks})` }}
         >
           <div className="absolute inset-0 bg-background/85" />
           <div className="container-1232 relative">
-            <h2 className="section-title text-center text-[48px] leading-[1.25] sm:text-[64px]">
+            <h2 className="section-title text-center text-[38px] leading-[1.2] sm:text-[52px] md:text-[64px]">
               {t('Services', 'Services')}
             </h2>
-            <div className="mt-12 grid gap-8 lg:grid-cols-2">
-              <article className="flex flex-col border border-border border-t-2 border-t-gold bg-surface p-6 sm:p-8">
-                <h3 className="section-title text-center text-[32px]">
+            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:mt-12 lg:gap-8">
+              <article className="flex flex-col border border-border border-t-2 border-t-gold bg-surface p-5 sm:p-8">
+                <h3 className="section-title text-center text-[28px] sm:text-[32px]">
                   {t('Repas servi au buffet', 'Buffet Dining Service')}
                 </h3>
                 <p className="mt-3 text-center font-body text-[14px] leading-[22.4px] text-text-dark">
@@ -290,18 +290,18 @@ export const PrestationsPage: React.FC<{
         </section>
 
         {/* Autres prestations */}
-        <section className="bg-surface-muted py-[56px] md:py-[90px]">
+        <section className="bg-surface-muted py-[44px] sm:py-[56px] md:py-[90px]">
           <div className="container-1232">
-            <h2 className="section-title text-center text-[48px] leading-[1.25] sm:text-[64px]">
+            <h2 className="section-title text-center text-[36px] leading-[1.2] sm:text-[52px] md:text-[64px]">
               {t('Autres prestations', 'Additional Services')}
             </h2>
-            <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-8">
               {otherServices.map((srv) => (
                 <article
                   key={srv.title}
-                  className="border border-border border-t-2 border-t-gold bg-surface p-8 text-center"
+                  className="border border-border border-t-2 border-t-gold bg-surface p-6 text-center sm:p-8"
                 >
-                  <h3 className="section-title text-[32px]">{srv.title}</h3>
+                  <h3 className="section-title text-[28px] sm:text-[32px]">{srv.title}</h3>
                   <p className="mt-3 font-body text-[14px] leading-[22.4px] text-text-dark">
                     {srv.text}
                   </p>
@@ -310,16 +310,16 @@ export const PrestationsPage: React.FC<{
             </div>
 
             {/* Trois Univers d'Événements */}
-            <div className="mt-16 pt-12 border-t border-border">
-              <h2 className="section-title text-center text-[44px] leading-[1.25] sm:text-[56px]">
+            <div className="mt-12 pt-10 border-t border-border sm:mt-16 sm:pt-12">
+              <h2 className="section-title text-center text-[34px] leading-[1.2] sm:text-[48px] md:text-[56px]">
                 {t('Trois univers d’événements', 'Three Event Universes')}
               </h2>
               <hr className="rule-gold mt-3 mb-10" />
-              <div className="grid gap-8 lg:grid-cols-3">
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
                 {eventsData.map((ev) => (
                   <article
                     key={ev.id}
-                    className="border border-border border-t-2 border-t-gold bg-surface p-8 text-center flex flex-col justify-between"
+                    className="border border-border border-t-2 border-t-gold bg-surface p-6 text-center flex flex-col justify-between sm:p-8"
                   >
                     <div>
                       <h3 className="section-title text-[32px]">{ev.cardTitle.fr}</h3>
@@ -508,15 +508,15 @@ export const MenusPage: React.FC<{
                       </h2>
                     </div>
 
-                    <ul className="space-y-2 p-6 font-body text-[14px] leading-[22.4px] text-text-dark sm:p-8">
+                    <ul className="space-y-2.5 p-5 font-body text-[13.5px] leading-[22px] text-text-dark sm:p-8 sm:text-[14px]">
                       {cat.items.map((item, idx) => {
                         const selected = selectedDishes.includes(item.id);
                         return (
                           <li
                             key={`${item.id}-${idx}`}
-                            className="flex items-start justify-between gap-2 border-b border-border/60 pb-2 last:border-0"
+                            className="flex items-start justify-between gap-3 border-b border-border/60 pb-2.5 last:border-0"
                           >
-                            <span>{item.label}</span>
+                            <span className="min-w-0 flex-1">{item.label}</span>
                             <button
                               type="button"
                               onClick={() => {
@@ -528,7 +528,7 @@ export const MenusPage: React.FC<{
                                   ? 'Retirer de ma demande'
                                   : 'Ajouter à ma demande de devis'
                               }
-                              className={`shrink-0 px-2 py-0.5 text-[11px] font-sans font-semibold uppercase tracking-wider border transition-colors cursor-pointer ${
+                              className={`shrink-0 whitespace-nowrap min-h-[34px] px-2.5 py-1 text-[11px] font-sans font-semibold uppercase tracking-wider border transition-colors cursor-pointer ${
                                 selected
                                   ? 'bg-brand text-gold border-brand'
                                   : 'bg-surface-muted text-brand border-border hover:border-gold'
@@ -548,9 +548,9 @@ export const MenusPage: React.FC<{
         </section>
 
         {/* 2. Interactive Filter by Royal Flavour Cuisines (Camerounaise, Africaine, Européenne) */}
-        <section className="bg-background py-[56px] md:py-[90px]">
+        <section className="bg-background py-[44px] sm:py-[56px] md:py-[90px]">
           <div className="container-1232">
-            <h2 className="section-title text-center text-[48px] leading-[1.25] sm:text-[64px]">
+            <h2 className="section-title text-center text-[36px] leading-[1.2] sm:text-[52px] md:text-[64px]">
               Nos trois univers culinaires
             </h2>
             <hr className="rule-gold mt-4" />
@@ -563,7 +563,7 @@ export const MenusPage: React.FC<{
               <button
                 type="button"
                 onClick={() => setActiveCuisine('all')}
-                className={`px-5 py-2.5 font-serif text-[13px] uppercase tracking-wider border transition-colors cursor-pointer ${
+                className={`min-h-[42px] px-3.5 py-2 font-serif text-[12px] uppercase tracking-wider border transition-colors cursor-pointer sm:px-5 sm:py-2.5 sm:text-[13px] ${
                   activeCuisine === 'all'
                     ? 'bg-brand text-gold border-brand'
                     : 'bg-surface text-brand border-border hover:border-gold'
@@ -576,7 +576,7 @@ export const MenusPage: React.FC<{
                   key={c.id}
                   type="button"
                   onClick={() => setActiveCuisine(c.id)}
-                  className={`px-5 py-2.5 font-serif text-[13px] uppercase tracking-wider border transition-colors cursor-pointer ${
+                  className={`min-h-[42px] px-3.5 py-2 font-serif text-[12px] uppercase tracking-wider border transition-colors cursor-pointer sm:px-5 sm:py-2.5 sm:text-[13px] ${
                     activeCuisine === c.id
                       ? 'bg-brand text-gold border-brand'
                       : 'bg-surface text-brand border-border hover:border-gold'
@@ -590,7 +590,7 @@ export const MenusPage: React.FC<{
             <div className="mt-12 space-y-12">
               {filteredCuisines.map((cuisine) => (
                 <div key={cuisine.id}>
-                  <h3 className="section-title text-center text-[38px] sm:text-[48px]">
+                  <h3 className="section-title text-center text-[34px] sm:text-[48px]">
                     {cuisine.title.fr}
                   </h3>
                   <p className="mx-auto mt-2 max-w-[680px] text-center font-body text-[14px] text-text-dark/80">
@@ -603,14 +603,14 @@ export const MenusPage: React.FC<{
                       return (
                         <article
                           key={dish.id}
-                          className="flex flex-col justify-between border border-border border-t-2 border-t-gold bg-surface p-6"
+                          className="flex flex-col justify-between border border-border border-t-2 border-t-gold bg-surface p-5 sm:p-6"
                         >
                           <div>
                             <div className="flex items-start justify-between gap-2">
-                              <h4 className="font-serif text-[20px] text-brand">
+                              <h4 className="min-w-0 font-serif text-[18px] text-brand sm:text-[20px]">
                                 {dish.name.fr}
                               </h4>
-                              <span className="px-2 py-0.5 text-[11px] font-sans uppercase tracking-wider bg-gold-tint text-gold-deep border border-gold/40">
+                              <span className="shrink-0 whitespace-nowrap px-2 py-0.5 text-[11px] font-sans uppercase tracking-wider bg-gold-tint text-gold-deep border border-gold/40">
                                 Sur devis
                               </span>
                             </div>
@@ -619,11 +619,11 @@ export const MenusPage: React.FC<{
                             </p>
                           </div>
 
-                          <div className="mt-5 pt-3 border-t border-border/60 flex items-center justify-between gap-2">
+                          <div className="mt-5 pt-3 border-t border-border/60 flex flex-wrap items-center justify-between gap-2">
                             <button
                               type="button"
                               onClick={() => onToggleDish(dish.id)}
-                              className={`px-3.5 py-2 text-[12px] font-sans font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 border transition-colors cursor-pointer ${
+                              className={`min-h-[40px] px-3.5 py-2 text-[12px] font-sans font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 border transition-colors cursor-pointer ${
                                 isSelected
                                   ? 'bg-brand text-gold border-brand'
                                   : 'bg-surface-muted text-brand border-border hover:border-gold'
@@ -631,12 +631,12 @@ export const MenusPage: React.FC<{
                             >
                               {isSelected ? (
                                 <>
-                                  <Check className="size-3.5" />
+                                  <Check className="size-3.5 shrink-0" />
                                   Ajouté à ma demande
                                 </>
                               ) : (
                                 <>
-                                  <Plus className="size-3.5" />
+                                  <Plus className="size-3.5 shrink-0" />
                                   Ajouter au devis
                                 </>
                               )}
@@ -646,7 +646,7 @@ export const MenusPage: React.FC<{
                               href={buildWhatsAppUrl(WHATSAPP_MESSAGES.dish(dish.name.fr))}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-[12px] font-sans font-semibold text-brand hover:text-gold uppercase tracking-wider"
+                              className="whitespace-nowrap py-2 text-[12px] font-sans font-semibold text-brand hover:text-gold uppercase tracking-wider"
                             >
                               WhatsApp →
                             </a>
@@ -847,21 +847,21 @@ export const AProposPage: React.FC<{ onNavigate: (path: string) => void }> = ({
 
       <main>
         {/* Section 1: Notre concept + ParallaxImage */}
-        <section className="bg-background py-[56px] md:py-[90px]">
-          <div className="container-1232 grid items-center gap-12 lg:grid-cols-2">
+        <section className="bg-background py-[44px] sm:py-[56px] md:py-[90px]">
+          <div className="container-1232 grid items-center gap-8 md:gap-12 lg:grid-cols-2">
             <ParallaxImage
               src={SOURCE_IMAGES.qsnConcept}
               alt={t(
                 'Buffet dressé avec chafing dishes dorés et présentation raffinée par Royal Flavour by AFA',
                 'Gold chafing dishes and refined catering buffet setup by Royal Flavors by Afah'
               )}
-              className="aspect-[3/4] w-full"
+              className="aspect-[4/3] w-full max-w-[460px] mx-auto sm:aspect-[3/4]"
             />
             <div>
-              <h2 className="section-title text-center text-[48px] leading-[1.25] sm:text-[64px]">
+              <h2 className="section-title text-center text-[36px] leading-[1.2] sm:text-[52px] md:text-[64px]">
                 {t('Notre concept', 'Our Concept')}
               </h2>
-              <h3 className="section-title mt-2 text-center text-[28px] sm:text-[36px]">
+              <h3 className="section-title mt-2 text-center text-[26px] sm:text-[36px]">
                 {t('#Service traiteur chic', '#Royal Catering Experience')}
               </h3>
               <div className="mt-4 space-y-3 font-body text-[14px] leading-[22.4px] text-text-dark">
@@ -927,25 +927,25 @@ export const AProposPage: React.FC<{ onNavigate: (path: string) => void }> = ({
         </section>
 
         {/* Section 3: Nos avantages + Votre chargée événementielle */}
-        <section className="bg-background py-[56px] md:py-[90px]">
+        <section className="bg-background py-[44px] sm:py-[56px] md:py-[90px]">
           <div className="container-1232">
-            <h2 className="section-title text-center text-[48px] leading-[1.25] sm:text-[64px]">
+            <h2 className="section-title text-center text-[36px] leading-[1.2] sm:text-[52px] md:text-[64px]">
               {t('Nos avantages', 'Why Choose Us')}
             </h2>
-            <div className="mt-12 grid gap-8 md:grid-cols-3">
-              <p className="border border-border border-t-2 border-t-gold bg-surface p-8 text-center font-body text-[14px] leading-[22.4px] text-text-dark">
+            <div className="mt-10 grid gap-6 md:grid-cols-3 lg:mt-12 lg:gap-8">
+              <p className="border border-border border-t-2 border-t-gold bg-surface p-6 text-center font-body text-[14px] leading-[22.4px] text-text-dark sm:p-8">
                 {t(
                   'Générosité, créativité et engagement qualité',
                   'Generosity, culinary creativity & quality commitment'
                 )}
               </p>
-              <p className="border border-border border-t-2 border-t-gold bg-surface p-8 text-center font-body text-[14px] leading-[22.4px] text-text-dark">
+              <p className="border border-border border-t-2 border-t-gold bg-surface p-6 text-center font-body text-[14px] leading-[22.4px] text-text-dark sm:p-8">
                 {t(
                   'Équipe de salle et de cuisine dynamique et professionnelle',
                   'Dynamic, experienced culinary and hospitality team'
                 )}
               </p>
-              <p className="border border-border border-t-2 border-t-gold bg-surface p-8 text-center font-body text-[14px] leading-[22.4px] text-text-dark">
+              <p className="border border-border border-t-2 border-t-gold bg-surface p-6 text-center font-body text-[14px] leading-[22.4px] text-text-dark sm:p-8">
                 {t(
                   'Trois cuisines (Camerounaise, Africaine, Européenne) de 10 à 1 000 invités',
                   'Three cuisines (Cameroonian, African, European) from 10 to 1,000 guests'
@@ -953,20 +953,20 @@ export const AProposPage: React.FC<{ onNavigate: (path: string) => void }> = ({
               </p>
             </div>
 
-            <div className="mt-16">
-              <h2 className="section-title text-center text-[48px] leading-[1.25] sm:text-[64px]">
+            <div className="mt-14 sm:mt-16">
+              <h2 className="section-title text-center text-[34px] leading-[1.2] sm:text-[52px] md:text-[64px]">
                 {t('Votre chargée événementielle', 'Your Event Coordinator')}
               </h2>
             </div>
-            <p className="section-title mt-2 text-center text-[32px]">
+            <p className="section-title mt-2 text-center text-[28px] sm:text-[32px]">
               {t('Qui suis-je?', 'Who am I?')}
             </p>
 
-            <div className="mt-12">
-              <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-0">
+            <div className="mt-10 sm:mt-12">
+              <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-0">
                 <AnimatedContainer
                   delay={0.1}
-                  className="relative mx-auto w-full max-w-[420px] pb-16 pr-16 lg:pb-20 lg:pr-20"
+                  className="relative mx-auto w-full max-w-[420px] pb-12 pr-8 sm:pb-16 sm:pr-14 lg:pb-20 lg:pr-20"
                 >
                   <TiltImage
                     src={SOURCE_IMAGES.chargeeMain}
@@ -1056,15 +1056,15 @@ export const EventUniversePage: React.FC<{
       />
 
       <main>
-        <section className="bg-background py-[56px] md:py-[90px]">
-          <div className="container-1232 grid items-center gap-12 lg:grid-cols-2">
+        <section className="bg-background py-[44px] sm:py-[56px] md:py-[90px]">
+          <div className="container-1232 grid items-center gap-8 md:gap-12 lg:grid-cols-2">
             <TiltImage
               src={SOURCE_IMAGES.gallery[1]}
               alt={event.title.fr}
               className="aspect-[4/3] w-full"
             />
             <div>
-              <h2 className="section-title text-center text-[42px] leading-[1.2] sm:text-[54px]">
+              <h2 className="section-title text-center text-[32px] leading-[1.2] sm:text-[44px] md:text-[54px]">
                 {event.title.fr}
               </h2>
               <p className="mt-4 font-body text-[14px] leading-[22.4px] text-text-dark text-center">
@@ -1109,17 +1109,17 @@ export const FaqPage: React.FC<{ onNavigate: (path: string) => void }> = ({
       />
 
       <main>
-        <section className="bg-background py-[56px] md:py-[90px]">
+        <section className="bg-background py-[44px] sm:py-[56px] md:py-[90px]">
           <div className="container-1232 max-w-[860px]">
             <div className="space-y-4">
               {faqData.map((item) => (
                 <details
                   key={item.id}
-                  className="group border border-border border-t-2 border-t-gold bg-surface p-6"
+                  className="group border border-border border-t-2 border-t-gold bg-surface p-4 sm:p-6"
                 >
-                  <summary className="font-serif text-[18px] text-brand cursor-pointer list-none flex items-center justify-between gap-4">
+                  <summary className="font-serif text-[16px] sm:text-[18px] text-brand cursor-pointer list-none flex items-center justify-between gap-4">
                     <span>{frTypo(item.q.fr)}</span>
-                    <ChevronDown className="size-5 text-gold transition-transform group-open:rotate-180" />
+                    <ChevronDown className="size-5 shrink-0 text-gold transition-transform group-open:rotate-180" />
                   </summary>
                   <p className="mt-3 pt-3 border-t border-border/60 font-body text-[14px] leading-[22.4px] text-text-dark">
                     {frTypo(item.a.fr)}

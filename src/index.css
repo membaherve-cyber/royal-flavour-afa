@@ -1,6 +1,26 @@
 @import "tailwindcss";
 @import "./styles/tokens.css";
 
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-soft: var(--brand-soft);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-tint: var(--gold-tint);
+  --color-crimson: var(--crimson);
+  --color-text-body: var(--text-body);
+  --color-text-dark: var(--text-dark);
+  --color-text-light: var(--text-light);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-counters: var(--surface-counters);
+  --color-overlay: var(--overlay);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+}
+
 :root {
   --font-allura: "Allura", cursive;
   --font-playfair: "Playfair Display", Georgia, serif;
@@ -77,6 +97,7 @@
     line-height: 1.6;
     margin: 0;
     overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 
@@ -139,12 +160,6 @@
 .bg-background\/85 {
   background-color: color-mix(in srgb, var(--background) 85%, transparent);
 }
-.bg-surface\/80 {
-  background-color: color-mix(in srgb, var(--surface) 80%, transparent);
-}
-.bg-surface\/90 {
-  background-color: color-mix(in srgb, var(--surface) 90%, transparent);
-}
 .bg-surface\/70 {
   background-color: color-mix(in srgb, var(--surface) 70%, transparent);
 }
@@ -160,9 +175,6 @@
 
 .text-brand {
   color: var(--brand);
-}
-.text-brand-dark {
-  color: var(--brand-dark);
 }
 .text-gold {
   color: var(--gold);
@@ -220,26 +232,184 @@
   padding-inline: 1rem;
 }
 
+@media (min-width: 640px) {
+  .container-1232 {
+    padding-inline: 1.5rem;
+  }
+}
+
+.rf-container {
+  width: 100%;
+  max-width: var(--rf-container);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .rf-container {
+    padding-inline: 1.5rem;
+  }
+}
+
+.rf-section {
+  padding-block: clamp(2.75rem, 2rem + 3vw, 5.5rem);
+}
+
+.font-serif-rf {
+  font-family: var(--rf-font-head);
+}
+
+.rf-eyebrow-dark {
+  font-family: var(--font-open-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--rf-gold);
+}
+
+.rf-eyebrow-light {
+  font-family: var(--font-open-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--rf-burgundy);
+}
+
+.rf-badge-quote-dark,
+.rf-badge-quote-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-family: var(--font-open-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.rf-badge-quote-dark {
+  background: rgba(201, 155, 53, 0.14);
+  color: var(--rf-gold);
+  border: 1px solid rgba(201, 155, 53, 0.45);
+}
+
+.rf-badge-quote-light {
+  background: var(--rf-gold-tint);
+  color: var(--rf-gold-deep);
+  border: 1px solid rgba(201, 155, 53, 0.45);
+}
+
+.rf-card {
+  border-radius: var(--rf-radius);
+  box-shadow: var(--rf-shadow-1);
+}
+
+.rf-card-hover {
+  transition: transform 0.25s var(--rf-ease), box-shadow 0.25s var(--rf-ease);
+}
+
+@media (hover: hover) {
+  .rf-card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--rf-shadow-2);
+  }
+}
+
+.rf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  border-radius: 999px;
+  font-family: var(--font-open-sans);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
+  cursor: pointer;
+}
+
+.rf-btn-primary {
+  background-color: var(--rf-gold);
+  color: var(--rf-ink);
+  border: 1.5px solid var(--rf-gold);
+}
+
+.rf-btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.rf-btn-secondary-light {
+  background-color: transparent;
+  color: var(--rf-ink);
+  border: 1.5px solid rgba(20, 17, 15, 0.28);
+}
+
+.rf-btn-secondary-light:hover {
+  border-color: var(--rf-ink);
+  background-color: rgba(20, 17, 15, 0.05);
+}
+
+.rf-btn-secondary-dark {
+  background-color: transparent;
+  color: var(--rf-cream);
+  border: 1.5px solid rgba(250, 246, 238, 0.35);
+}
+
+.rf-btn-secondary-dark:hover {
+  border-color: var(--rf-gold);
+  color: var(--rf-gold);
+}
+
+.rf-btn-whatsapp {
+  background-color: var(--rf-whatsapp);
+  color: #ffffff;
+  border: 1.5px solid var(--rf-whatsapp);
+}
+
+.rf-btn-whatsapp:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
 .btn-voir-plus {
   background: var(--brand);
   color: var(--text-light);
   font-family: var(--font-open-sans);
   border: 1.6px solid var(--gold);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.9px;
   box-shadow: 0 6px 0 0 var(--gold-deep), 0 10px 14px -4px rgba(15, 11, 8, 0.45);
   border-radius: 0;
   justify-content: center;
   align-items: center;
-  padding: 12px 24px;
-  font-size: 12px;
+  flex-wrap: wrap;
+  padding: 11px 18px;
+  max-width: 100%;
+  font-size: 11.5px;
   font-weight: 600;
+  text-align: center;
   transition: transform 0.12s, box-shadow 0.12s, background 0.4s, border-color 0.4s;
   display: inline-flex;
   position: relative;
   transform: translateY(0);
   cursor: pointer;
   text-decoration: none;
+}
+
+@media (min-width: 480px) {
+  .btn-voir-plus {
+    padding: 12px 24px;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
 }
 
 .btn-voir-plus:hover {

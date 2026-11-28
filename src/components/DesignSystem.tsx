@@ -189,7 +189,7 @@ export const PageHeader: React.FC<{
 }> = ({ breadcrumb, parentBreadcrumb, eyebrow, title, lead, onNavigate }) => {
   return (
     <section
-      className="relative pt-28 pb-14 md:pt-36 md:pb-20 border-b border-[#C9A24B]/20"
+      className="relative pt-28 pb-12 sm:pt-36 sm:pb-16 md:pt-40 md:pb-20 border-b border-[#C9A24B]/20"
       style={{
         background: 'linear-gradient(180deg, #14110F 0%, #1F1A17 100%)',
         color: 'var(--rf-cream)',

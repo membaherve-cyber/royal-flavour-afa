@@ -143,11 +143,11 @@ export const Shell: React.FC<ShellProps> = ({
       <div
         className={`left-0 top-0 z-30 w-full transition-all duration-300 ${
           scrolled
-            ? 'fixed border-b border-gold/40 bg-surface/80 py-[10px] shadow-[0_1px_8px_0_rgba(20,17,15,0.22)] backdrop-blur-xl [backdrop-filter:blur(20px)_saturate(180%)] [-webkit-backdrop-filter:blur(20px)_saturate(180%)]'
-            : 'absolute bg-transparent py-5'
+            ? 'fixed border-b border-gold/40 bg-surface/85 py-2 shadow-[0_1px_8px_0_rgba(20,17,15,0.22)] backdrop-blur-xl sm:py-[10px] [backdrop-filter:blur(20px)_saturate(180%)] [-webkit-backdrop-filter:blur(20px)_saturate(180%)]'
+            : 'absolute bg-transparent py-3 sm:py-5'
         }`}
       >
-        <div className="mx-auto flex w-full max-w-[1395px] items-center justify-between gap-4 px-4">
+        <div className="mx-auto flex w-full max-w-[1395px] items-center justify-between gap-3 px-4 sm:gap-4">
           {/* Official Royal Flavors by Afah logo */}
           <a
             href="/"
@@ -161,7 +161,9 @@ export const Shell: React.FC<ShellProps> = ({
             <RoyalFlavourCircleEmblem
               inverse={!scrolled}
               className={`w-auto transition-all duration-300 ${
-                scrolled ? 'h-[62px]' : 'h-[88px] sm:h-[98px]'
+                scrolled
+                  ? 'h-[48px] sm:h-[58px]'
+                  : 'h-[62px] sm:h-[78px] xl:h-[94px]'
               }`}
             />
           </a>
@@ -169,9 +171,9 @@ export const Shell: React.FC<ShellProps> = ({
           {/* Desktop Navigation */}
           <nav
             aria-label={t('Navigation principale', 'Main navigation')}
-            className="hidden xl:block"
+            className="hidden xl:block min-w-0"
           >
-            <ul className="flex flex-wrap items-center justify-end gap-x-5 gap-y-1">
+            <ul className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1.5 2xl:gap-x-5">
               {NAV_LINKS.map((item) => {
                 const active = isRouteActive(currentPath, item.href);
                 const label = lang === 'en' ? item.labelEn : item.labelFr;
@@ -184,7 +186,7 @@ export const Shell: React.FC<ShellProps> = ({
                         onNavigate(item.href);
                       }}
                       aria-current={active ? 'page' : undefined}
-                      className={`font-serif text-[13.5px] uppercase leading-[21px] transition-colors duration-300 hover:text-gold ${
+                      className={`whitespace-nowrap font-serif text-[11.5px] uppercase leading-[21px] transition-colors duration-300 hover:text-gold xl:text-[13px] ${
                         active
                           ? 'text-gold'
                           : scrolled
@@ -356,7 +358,7 @@ export const Shell: React.FC<ShellProps> = ({
             />
             <nav
               aria-label={t('Menu mobile', 'Mobile menu')}
-              className="absolute right-0 top-0 flex h-full w-[min(20rem,85vw)] flex-col overflow-y-auto border-l border-gold/30 bg-brand px-6 pb-10 pt-5 shadow-[-8px_0_32px_-12px_rgba(9,7,6,0.85)]"
+              className="absolute right-0 top-0 flex h-full w-[min(20rem,88vw)] flex-col overflow-y-auto border-l border-gold/30 bg-brand px-6 pb-10 pt-5 shadow-[-8px_0_32px_-12px_rgba(9,7,6,0.85)]"
             >
               <div className="flex items-center justify-between">
                 <div className="inline-flex items-center gap-1.5 text-xs font-serif uppercase tracking-wider text-gold">
@@ -416,7 +418,26 @@ export const Shell: React.FC<ShellProps> = ({
                 })}
               </ul>
 
-              <div className="mt-8 space-y-2">
+              <div className="mt-6 pt-4 border-t border-gold/20">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setThemeVariant((prev) =>
+                      prev === 'noir' ? 'crimson' : 'noir'
+                    )
+                  }
+                  className="inline-flex w-full min-h-11 items-center justify-center gap-2 px-3 py-2 text-xs font-serif uppercase tracking-wider border border-gold/50 text-text-light hover:bg-white/10 transition-colors cursor-pointer"
+                >
+                  <Sparkles className="size-3.5 text-gold" />
+                  <span>
+                    {themeVariant === 'noir'
+                      ? t('Thème : Noir & Or', 'Theme: Black & Gold')
+                      : t('Thème : Carmin & Or', 'Theme: Crimson & Gold')}
+                  </span>
+                </button>
+              </div>
+
+              <div className="mt-6 space-y-2">
                 {primaryPhone && (
                   <a
                     href={`tel:${primaryPhone.e164}`}
@@ -462,7 +483,7 @@ export const Shell: React.FC<ShellProps> = ({
             frTypo(`Ma sélection (${selectedDishes.length})`),
             `My selection (${selectedDishes.length})`
           )}
-          className="fixed bottom-6 left-4 right-4 sm:left-auto sm:right-24 sm:w-96 z-40 bg-brand text-text-light border-2 border-gold shadow-2xl overflow-hidden"
+          className="fixed bottom-20 left-4 right-4 sm:bottom-6 sm:left-auto sm:right-24 sm:w-96 z-40 bg-brand text-text-light border-2 border-gold shadow-2xl overflow-hidden"
         >
           <div className="p-4 flex items-center justify-between gap-3">
             <button
@@ -545,19 +566,19 @@ export const Shell: React.FC<ShellProps> = ({
           onClick={() => trackEvent('whatsapp_click', { location: 'floating_button' })}
           aria-label={t('Discuter sur WhatsApp', 'Chat on WhatsApp')}
           title={t('Discuter sur WhatsApp', 'Chat on WhatsApp')}
-          className="fixed bottom-6 right-6 z-40 size-14 rounded-full bg-brand text-gold shadow-[0_8px_24px_rgba(9,7,6,0.55)] flex items-center justify-center hover:scale-105 hover:bg-crimson transition-all border-2 border-gold"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 size-12 sm:size-14 rounded-full bg-brand text-gold shadow-[0_8px_24px_rgba(9,7,6,0.55)] flex items-center justify-center hover:scale-105 hover:bg-crimson transition-all border-2 border-gold"
         >
-          <MessageCircle className="size-6" />
+          <MessageCircle className="size-5 sm:size-6" />
         </a>
       )}
 
       {/* Footer */}
-      <footer className="relative border-t-2 border-gold bg-brand bg-[radial-gradient(35%_128px_at_50%_0%,rgba(200,160,47,0.16),transparent)] py-12 text-text-light lg:py-16">
+      <footer className="relative border-t-2 border-gold bg-brand bg-[radial-gradient(35%_128px_at_50%_0%,rgba(200,160,47,0.16),transparent)] pt-12 pb-24 text-text-light sm:py-12 lg:py-16">
         <div className="absolute top-0 left-1/2 h-px w-1/3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/40 blur" />
 
         <div className="container-1232 grid gap-8 xl:grid-cols-3">
           <AnimatedContainer delay={0.05} className="space-y-4">
-            <RoyalFlavourCircleEmblem inverse className="h-[92px] w-auto" />
+            <RoyalFlavourCircleEmblem inverse className="h-[78px] sm:h-[92px] w-auto" />
             <p className="font-body text-[13px] text-text-light/70">
               © {new Date().getFullYear()} {siteConfig.brand.name} —{' '}
               {t('Traiteur & Événementiel.', 'Catering & Events.')}
@@ -570,7 +591,7 @@ export const Shell: React.FC<ShellProps> = ({
             </p>
           </AnimatedContainer>
 
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4 xl:col-span-2">
+          <div className="grid grid-cols-1 gap-8 min-[400px]:grid-cols-2 sm:gap-8 md:grid-cols-4 xl:col-span-2">
             <AnimatedContainer delay={0.1}>
               <h3 className="font-serif text-[13px] uppercase tracking-[1px] text-gold">
                 {t('Navigation', 'Navigation')}

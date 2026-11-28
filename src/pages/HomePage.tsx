@@ -39,18 +39,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
   return (
     <div>
-      {/* 1. Sticky 225vh Scroll-Driven Hero Canvas Sequence (#hero) */}
+      {/* 1. Responsive Full-Bleed Hero */}
       <ScrollHero />
 
       <main>
         {/* 2. Welcome Banner */}
-        <section className="bg-background py-[44px] md:py-[60px]">
+        <section className="bg-background py-10 sm:py-[44px] md:py-[60px]">
           <div className="container-1232 animate-fade-in-down text-center">
-            <h1 className="section-title text-[54px] leading-[1.15] sm:text-[86.4px]">
+            <h1 className="section-title text-[38px] leading-[1.12] sm:text-[62px] md:text-[86.4px]">
               {t('Bienvenue chez Royal Flavour by AFA', 'Welcome to Royal Flavors by Afah')}
             </h1>
             <hr className="rule-gold my-4" />
-            <p className="mt-2 font-serif text-[24px] font-normal text-brand">
+            <p className="mt-2 font-serif text-[17px] leading-snug font-normal text-brand sm:text-[21px] md:text-[24px]">
               {t(
                 'Traiteur camerounais, africain & européen · Événementiel de 10 à 1 000 invités',
                 'Cameroonian, African & European Catering · Events from 10 to 1,000 guests'
@@ -61,12 +61,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
         {/* 3. Ambience Section with Background Image */}
         <section
-          className="relative bg-cover bg-center bg-no-repeat py-[56px] md:py-[90px]"
+          className="relative bg-cover bg-center bg-no-repeat py-[44px] sm:py-[56px] md:py-[90px]"
           style={{ backgroundImage: `url(${SOURCE_IMAGES.aboutBg})` }}
         >
           <div className="absolute inset-0 bg-background/85" />
           <div className="container-1232 relative flex flex-col items-center justify-center text-center md:min-h-[402px]">
-            <h2 className="section-title text-[38px] sm:text-[46.4px]">
+            <h2 className="section-title text-[32px] leading-[1.2] sm:text-[42px] md:text-[46.4px]">
               {t(
                 'À la découverte de l’ambiance royale et camerounaise !',
                 'Discover a Royal Cameroonian Culinary Experience!'
@@ -88,8 +88,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </section>
 
         {/* 4. Spécialités & Prestations (2-Column 3D Tilt Cards) */}
-        <section className="pb-[56px] md:pb-[90px]">
-          <div className="container-1232 grid gap-12 lg:grid-cols-2">
+        <section className="pt-8 pb-[44px] sm:pt-10 sm:pb-[56px] md:pb-[90px]">
+          <div className="container-1232 grid gap-10 md:grid-cols-2 lg:gap-12">
             <article className="flex flex-col items-center text-center">
               <TiltImage
                 src={SOURCE_IMAGES.specialites}
@@ -97,7 +97,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 className="aspect-[4/3] w-full"
                 onClick={() => onNavigate('/specialites')}
               />
-              <h3 className="section-title mt-6 text-[48px] leading-[1.25] sm:text-[64px]">
+              <h3 className="section-title mt-6 text-[38px] leading-[1.2] sm:text-[52px] md:text-[64px]">
                 {t('Spécialités', 'Specialties')}
               </h3>
               <p className="mt-3 max-w-[500px] font-body text-[14px] leading-[22.4px] text-text-dark">
@@ -121,7 +121,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 className="aspect-[4/3] w-full"
                 onClick={() => onNavigate('/prestations')}
               />
-              <h3 className="section-title mt-6 text-[48px] leading-[1.25] sm:text-[64px]">
+              <h3 className="section-title mt-6 text-[38px] leading-[1.2] sm:text-[52px] md:text-[64px]">
                 {t('Prestations', 'Services')}
               </h3>
               <p className="mt-3 max-w-[500px] font-body text-[14px] leading-[22.4px] text-text-dark">
@@ -141,8 +141,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </section>
 
         {/* 5. Qui sommes nous? Section */}
-        <section className="py-[56px] md:py-[90px] bg-surface-muted">
-          <div className="container-1232 grid items-center gap-12 lg:grid-cols-2">
+        <section className="bg-surface-muted py-[44px] sm:py-[56px] md:py-[90px]">
+          <div className="container-1232 grid items-center gap-8 md:gap-12 lg:grid-cols-2">
             <TiltImage
               src={SOURCE_IMAGES.quiSommesNous}
               alt={t('Qui sommes nous? — Royal Flavour by AFA', 'About Us — Royal Flavors by Afah')}
@@ -150,7 +150,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               onClick={() => onNavigate('/qui-sommes-nous')}
             />
             <div className="text-center">
-              <h3 className="section-title text-[48px] leading-[1.25] sm:text-[64px]">
+              <h3 className="section-title text-[38px] leading-[1.2] sm:text-[52px] md:text-[64px]">
                 {t('Qui sommes nous?', 'Who are we?')}
               </h3>
               <div className="mt-3 space-y-1 font-body text-[14px] leading-[22.4px] text-text-dark">
@@ -175,8 +175,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <CountersSection />
 
         {/* 7. Vente à emporter & Livraison Section */}
-        <section className="py-[56px] md:py-[90px]">
-          <div className="container-1232 grid items-center gap-12 lg:grid-cols-2">
+        <section className="py-[44px] sm:py-[56px] md:py-[90px]">
+          <div className="container-1232 grid items-center gap-8 md:gap-12 lg:grid-cols-2">
             <TiltImage
               src={SOURCE_IMAGES.venteAEmporter}
               alt={t(
@@ -187,7 +187,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               onClick={() => onNavigate('/vente-a-emporter')}
             />
             <div className="text-center">
-              <h3 className="section-title text-[48px] leading-[1.25] sm:text-[64px]">
+              <h3 className="section-title text-[36px] leading-[1.2] sm:text-[52px] md:text-[64px]">
                 {t('Vente à emporter & Livraison', 'Delivery & Takeaway')}
               </h3>
               <div className="mt-3 space-y-1 font-body text-[14px] leading-[22.4px] text-text-dark">
@@ -221,21 +221,21 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </section>
 
         {/* 8. Nos menus à emporter (3 Portrait 3D Tilt Cards) */}
-        <section className="bg-surface-muted py-[56px] md:py-[90px]">
+        <section className="bg-surface-muted py-[44px] sm:py-[56px] md:py-[90px]">
           <div className="container-1232 text-center">
-            <h3 className="section-title text-[48px] leading-[1.25] sm:text-[64px]">
+            <h3 className="section-title text-[38px] leading-[1.2] sm:text-[52px] md:text-[64px]">
               {t('Nos menus à emporter', 'Our Takeaway Classics')}
             </h3>
             <hr className="rule-gold mt-4" />
-            <div className="mt-10 grid gap-8 sm:grid-cols-3">
+            <div className="mt-10 grid gap-6 sm:grid-cols-3 sm:gap-8">
               <figure>
                 <TiltImage
                   src={SOURCE_IMAGES.samoussa}
                   alt={t('Menu Samoussa', 'Samoussa Platter')}
-                  className="aspect-[3/4] w-full"
+                  className="aspect-[4/3] w-full sm:aspect-[3/4]"
                   onClick={() => onNavigate('/specialites')}
                 />
-                <figcaption className="mt-4 font-serif text-[24px] text-brand">
+                <figcaption className="mt-4 font-serif text-[20px] text-brand sm:text-[24px]">
                   {t('Menu Samoussa', 'Samoussa Menu')}
                 </figcaption>
               </figure>
@@ -244,10 +244,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 <TiltImage
                   src={SOURCE_IMAGES.nems}
                   alt={t('Menu Nems', 'Spring Rolls Menu')}
-                  className="aspect-[3/4] w-full"
+                  className="aspect-[4/3] w-full sm:aspect-[3/4]"
                   onClick={() => onNavigate('/specialites')}
                 />
-                <figcaption className="mt-4 font-serif text-[24px] text-brand">
+                <figcaption className="mt-4 font-serif text-[20px] text-brand sm:text-[24px]">
                   {t('Menu Nems', 'Nems Menu')}
                 </figcaption>
               </figure>
@@ -256,10 +256,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 <TiltImage
                   src={SOURCE_IMAGES.pili}
                   alt={t('Menu Pili', 'Pili Menu')}
-                  className="aspect-[3/4] w-full"
+                  className="aspect-[4/3] w-full sm:aspect-[3/4]"
                   onClick={() => onNavigate('/specialites')}
                 />
-                <figcaption className="mt-4 font-serif text-[24px] text-brand">
+                <figcaption className="mt-4 font-serif text-[20px] text-brand sm:text-[24px]">
                   {t('Menu Pili', 'Pili Menu')}
                 </figcaption>
               </figure>
@@ -268,9 +268,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </section>
 
         {/* 9. Photos – Vidéos Intro + Sticky 3D Angled Parallax Scroll Gallery (shortened by 25%) */}
-        <section className="bg-background pt-[56px] md:pt-[90px]">
-          <div className="container-1232 text-center pb-12">
-            <h3 className="section-title text-[48px] leading-[1.25] sm:text-[64px]">
+        <section className="bg-background pt-[44px] sm:pt-[56px] md:pt-[90px]">
+          <div className="container-1232 pb-10 text-center sm:pb-12">
+            <h3 className="section-title text-[38px] leading-[1.2] sm:text-[52px] md:text-[64px]">
               {t('Photos – Vidéos', 'Photos – Videos')}
             </h3>
             <hr className="rule-gold mt-4" />
@@ -293,7 +293,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
         {/* 10. Contactez-nous! Full-bleed Section with Frosted Glass Form (Black text) */}
         <section
-          className="relative bg-cover bg-center bg-no-repeat py-[80px] md:py-[150px]"
+          className="relative bg-cover bg-center bg-no-repeat py-[56px] sm:py-[80px] md:py-[130px]"
           style={{ backgroundImage: `url(${SOURCE_IMAGES.contactBg})` }}
         >
           <div className="absolute inset-0 bg-background/85" />
@@ -360,7 +360,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
             <form
               onSubmit={handleHomeContactSubmit}
-              className="mx-auto mt-12 max-w-[760px] border border-gold/40 bg-white/90 p-6 shadow-sm backdrop-blur-sm sm:p-8 text-center"
+              className="mx-auto mt-10 max-w-[760px] border border-gold/40 bg-white/90 p-5 shadow-sm backdrop-blur-sm sm:mt-12 sm:p-8 text-center"
             >
               <h4 className="font-sans text-[20px] font-semibold text-black">
                 {t('Formulaire de contact', 'Contact Form')}

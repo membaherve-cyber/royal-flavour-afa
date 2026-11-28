@@ -310,9 +310,9 @@ export const PaiementPage: React.FC<{
       <section className="rf-section bg-[#FAF5EC]">
         <div className="rf-container max-w-2xl">
           {mode === 'off' ? (
-            <div className="p-8 rounded-3xl bg-white border border-[#14110F]/12 text-center space-y-4">
+            <div className="p-5 sm:p-8 rounded-3xl bg-white border border-[#14110F]/12 text-center space-y-4">
               <ShieldAlert className="w-10 h-10 text-[#7A1F2B] mx-auto" />
-              <h2 className="font-serif-rf font-bold text-2xl text-[#14110F]">
+              <h2 className="font-serif-rf font-bold text-xl sm:text-2xl text-[#14110F]">
                 {frTypo('Confirmation de réservation sur devis')}
               </h2>
               <p className="text-sm md:text-base text-[#6E625A]">
@@ -320,12 +320,12 @@ export const PaiementPage: React.FC<{
                   "Le règlement d'acompte s'effectue après validation de votre devis personnalisé avec notre équipe. Contactez-nous sur WhatsApp avec votre référence de dossier."
                 )}
               </p>
-              <div className="pt-2 flex flex-wrap justify-center gap-3">
+              <div className="pt-2 flex flex-col sm:flex-row flex-wrap justify-center gap-3">
                 <a
                   href={buildWhatsAppUrl(WHATSAPP_MESSAGES.general)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rf-btn rf-btn-whatsapp px-6 py-3 text-sm"
+                  className="rf-btn rf-btn-whatsapp px-6 py-3 text-sm w-full sm:w-auto"
                 >
                   <MessageCircle className="w-4 h-4" />
                   {frTypo('Discuter sur WhatsApp')}
@@ -333,14 +333,14 @@ export const PaiementPage: React.FC<{
                 <button
                   type="button"
                   onClick={() => onNavigate('/devis')}
-                  className="rf-btn rf-btn-primary px-6 py-3 text-sm"
+                  className="rf-btn rf-btn-primary px-6 py-3 text-sm w-full sm:w-auto"
                 >
                   {frTypo('Demander un devis')}
                 </button>
               </div>
             </div>
           ) : (
-            <div className="p-8 rounded-3xl bg-white border border-[#C9A24B]/40 space-y-5">
+            <div className="p-5 sm:p-8 rounded-3xl bg-white border border-[#C9A24B]/40 space-y-5">
               <h2 className="font-serif-rf font-bold text-2xl text-[#14110F]">
                 {frTypo(`Règlement d'acompte — Réf. ${ref || 'À renseigner'}`)}
               </h2>
@@ -509,7 +509,7 @@ export const NotFoundPage: React.FC<{ onNavigate: (path: string) => void }> = ({
   onNavigate,
 }) => {
   return (
-    <section className="pt-36 pb-24 bg-[#FAF5EC]">
+    <section className="pt-32 pb-20 sm:pt-36 sm:pb-24 bg-[#FAF5EC]">
       <div className="rf-container max-w-2xl text-center space-y-6">
         <p className="rf-eyebrow-light">404</p>
         <h1
@@ -523,18 +523,18 @@ export const NotFoundPage: React.FC<{ onNavigate: (path: string) => void }> = ({
             "Cette page n'existe pas ou a été déplacée. Retournez à l'accueil ou parlez-nous de votre événement."
           )}
         </p>
-        <div className="pt-2 flex flex-wrap justify-center gap-3.5">
+        <div className="pt-2 flex flex-col sm:flex-row flex-wrap justify-center gap-3.5">
           <button
             type="button"
             onClick={() => onNavigate('/')}
-            className="rf-btn rf-btn-secondary-light px-6 py-3.5 text-sm md:text-base"
+            className="rf-btn rf-btn-secondary-light px-6 py-3.5 text-sm md:text-base w-full sm:w-auto"
           >
             {frTypo("Retour à l'accueil")}
           </button>
           <button
             type="button"
             onClick={() => onNavigate('/devis')}
-            className="rf-btn rf-btn-primary px-6 py-3.5 text-sm md:text-base"
+            className="rf-btn rf-btn-primary px-6 py-3.5 text-sm md:text-base w-full sm:w-auto"
           >
             {frTypo('Demander un devis')}
             <ArrowRight className="w-4 h-4" />
@@ -543,7 +543,7 @@ export const NotFoundPage: React.FC<{ onNavigate: (path: string) => void }> = ({
             href={buildWhatsAppUrl(WHATSAPP_MESSAGES.general)}
             target="_blank"
             rel="noopener noreferrer"
-            className="rf-btn rf-btn-whatsapp px-6 py-3.5 text-sm md:text-base"
+            className="rf-btn rf-btn-whatsapp px-6 py-3.5 text-sm md:text-base w-full sm:w-auto"
           >
             <MessageCircle className="w-4 h-4" />
             {frTypo('Discuter sur WhatsApp')}

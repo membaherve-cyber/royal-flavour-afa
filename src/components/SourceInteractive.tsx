@@ -91,18 +91,35 @@ export const RoyalFlavourCircleEmblem: React.FC<{
 /* ============================================================================
    2. HOP BUTTON (.btn-voir-plus with staggered character hop animation)
    ============================================================================ */
-export const HopText: React.FC<{ text: string }> = ({ text }) => (
-  <>
-    {[...text].map((ch, idx) => (
-      <span
-        key={`${ch}-${idx}`}
-        style={{ '--i': idx } as React.CSSProperties}
-      >
-        {ch === ' ' ? '\u00A0' : ch}
-      </span>
-    ))}
-  </>
-);
+export const HopText: React.FC<{ text: string }> = ({ text }) => {
+  const words = text.split(' ');
+  let charIdx = 0;
+
+  return (
+    <>
+      {words.map((word, wIdx) => (
+        <React.Fragment key={`${word}-${wIdx}`}>
+          <span className="inline-flex">
+            {[...word].map((ch) => {
+              const currentIdx = charIdx++;
+              return (
+                <span
+                  key={`${ch}-${currentIdx}`}
+                  style={{ '--i': currentIdx } as React.CSSProperties}
+                >
+                  {ch}
+                </span>
+              );
+            })}
+          </span>
+          {wIdx < words.length - 1 && (
+            <span style={{ '--i': charIdx++ } as React.CSSProperties}>{'\u00A0'}</span>
+          )}
+        </React.Fragment>
+      ))}
+    </>
+  );
+};
 
 export const HopButton: React.FC<{
   text: string;
@@ -155,12 +172,21 @@ export const TiltImage: React.FC<{
   const [rot, setRot] = useState({ x: 0, y: 0 });
   const [hovered, setHovered] = useState(false);
 
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 24;
-    const y = -(((e.clientY - rect.top) / rect.height - 0.5) * 24);
-    setRot({ x, y });
-  }, []);
+  const canTilt =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const handleMouseMove = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (!canTilt) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 24;
+      const y = -(((e.clientY - rect.top) / rect.height - 0.5) * 24);
+      setRot({ x, y });
+    },
+    [canTilt]
+  );
 
   const handleMouseLeave = useCallback(() => {
     setHovered(false);
@@ -341,80 +367,111 @@ export const ParallaxImage: React.FC<{
 };
 
 /* ============================================================================
-   6. SCROLL HERO (300vh Sticky Scroll-Driven Cinematic Dolly-In Canvas)
+   6. HERO SECTION (Unblocked, Dark-Proof 100% Responsive Full-Bleed Video Hero)
    Features Royal Flavors by Afah's founder in the catering kitchen
    ============================================================================ */
-// Hero video sources, tried in order. The poster (first frame of the same video, bundled
-// into the page) is always painted underneath, so the hero can never turn into a dark box
-// if a video file is missing from the deployment.
-const HERO_VIDEO_SOURCES = [
-  './videos/chef-hero.mp4',
-  'https://cdn.jsdelivr.net/gh/membaherve-cyber/royal-flavour-afa@main/public/videos/chef-hero.mp4',
-];
-
 export const ScrollHero: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoVisible, setVideoVisible] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
 
-  // The intro is no longer locked: the page scrolls freely from the first frame.
-  // The cinematic clip simply plays once (muted, inline) and rests on its last frame.
-  useEffect(() => {
+  const isReduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const tryPlay = useCallback(() => {
+    const video = videoRef.current;
+    if (!video || isReduced) return;
+    video.defaultMuted = true;
+    video.muted = true;
+
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Poster <img> stays visible cleanly if autoplay is restricted
+      });
+    }
+  }, [isReduced]);
+
+  const confirmVideoFrame = useCallback(() => {
     const video = videoRef.current;
     if (!video) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const settle = () => {
-      if (reduced && video.duration && !Number.isNaN(video.duration)) {
-        video.currentTime = Math.max(0, video.duration - 0.05);
-      }
-    };
-    if (reduced) {
-      if (video.readyState >= 1) settle();
-      video.addEventListener('loadedmetadata', settle);
-      return () => video.removeEventListener('loadedmetadata', settle);
+    if (
+      video.readyState >= 2 &&
+      video.videoWidth > 0 &&
+      video.videoHeight > 0 &&
+      video.currentTime > 0.05 &&
+      !video.paused
+    ) {
+      setVideoVisible(true);
     }
-    const tryPlay = () => {
-      const p = video.play();
-      if (p && typeof p.catch === 'function') p.catch(() => undefined);
-    };
-    tryPlay();
-    video.addEventListener('canplay', tryPlay, { once: true });
-    return () => video.removeEventListener('canplay', tryPlay);
   }, []);
+
+  useEffect(() => {
+    if (!isReduced) {
+      tryPlay();
+    }
+  }, [isReduced, tryPlay]);
 
   return (
     <section
       id="hero"
       aria-label="Royal Flavors by Afah — Chef Afah cinematic introduction"
-      className="relative h-[100svh] min-h-[420px] w-full overflow-hidden bg-[var(--hero-fallback)] bg-cover bg-center"
-      style={{ backgroundImage: `url(${chefHeroPoster})` }}
+      className="relative h-[62svh] min-h-[380px] max-h-[960px] w-full overflow-hidden bg-background sm:h-[78svh] md:h-[85svh] lg:h-[92svh] xl:h-screen"
     >
-      <div className="relative h-full w-full overflow-hidden flex items-center justify-center">
-        <div className="relative h-full w-full">
+      <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-background">
+        {/* Bundled inlined Chef Afah hero still — renders instantaneously with zero network or dark flash */}
+        <img
+          src={chefHeroPoster}
+          alt="Chef Afah — Royal Flavors by Afah"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_20%] md:object-center select-none"
+        />
+
+        {!isReduced && !videoFailed && (
           <video
             ref={videoRef}
             poster={chefHeroPoster}
             muted
+            loop
             playsInline
-            autoPlay
             preload="auto"
             disablePictureInPicture
             controls={false}
-            className="absolute inset-0 h-full w-full object-cover object-center select-none"
+            autoPlay
+            onCanPlay={tryPlay}
+            onPlaying={confirmVideoFrame}
+            onTimeUpdate={confirmVideoFrame}
+            onError={() => {
+              setVideoVisible(false);
+              setVideoFailed(true);
+            }}
+            className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_20%] md:object-center select-none transition-opacity duration-300 ${
+              videoVisible ? 'opacity-100' : 'opacity-0'
+            }`}
             aria-label="Chef Afah lowers her gaze over the tray, then lifts her eyes and smiles at the visitor as the camera zooms in"
           >
-            {HERO_VIDEO_SOURCES.map((src) => (
-              <source key={src} src={src} type="video/mp4" />
-            ))}
+            <source src="./videos/chef-hero.mp4" type="video/mp4" />
+            <source src="./videos/chef-hero.webm" type="video/webm" />
+            <source
+              src="https://royal-flavour-afa.vercel.app/videos/chef-hero.mp4"
+              type="video/mp4"
+            />
+            <source
+              src="https://cdn.jsdelivr.net/gh/membaherve-cyber/royal-flavour-afa@main/public/videos/chef-hero.mp4"
+              type="video/mp4"
+              onError={() => {
+                setVideoVisible(false);
+                setVideoFailed(true);
+              }}
+            />
           </video>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              opacity: 0.28,
-              background:
-                'radial-gradient(ellipse at center, transparent 42%, rgba(9,7,6,0.55) 100%)',
-            }}
-          />
-        </div>
+        )}
+
+        {/* Light top gradient scrim only behind transparent navbar links */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/35 via-black/10 to-transparent"
+        />
       </div>
     </section>
   );
@@ -499,16 +556,16 @@ const CounterSingle: React.FC<{ item: CounterItemData; active: boolean }> = ({
       : ThumbsUp;
 
   return (
-    <div className="flex flex-col items-center gap-4 px-4 text-center">
+    <div className="flex flex-col items-center gap-3 px-2 text-center sm:gap-4 sm:px-4">
       <IconComp
         aria-hidden="true"
-        className="size-[60px] stroke-[1.25] text-gold"
+        className="size-10 stroke-[1.25] text-gold sm:size-[52px] lg:size-[60px]"
       />
-      <span className="font-sans text-[48px] font-extrabold leading-none tabular-nums text-text-light">
+      <span className="font-sans text-[clamp(1.45rem,5.5vw,3rem)] font-extrabold leading-none tabular-nums whitespace-nowrap text-text-light">
         {item.prefix}
         {count}
       </span>
-      <span className="font-body text-[14px] text-text-light">
+      <span className="font-body text-[12px] leading-snug text-text-light sm:text-[14px]">
         {t(item.labelFr, item.labelEn)}
       </span>
     </div>
@@ -529,7 +586,7 @@ export const CountersSection: React.FC = () => {
           io.disconnect();
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.2 }
     );
     io.observe(el);
     return () => io.disconnect();
@@ -538,11 +595,11 @@ export const CountersSection: React.FC = () => {
   return (
     <section
       ref={ref}
-      className="relative bg-surface-counters bg-cover bg-center bg-no-repeat py-[56px] md:py-[90px]"
+      className="relative bg-surface-counters bg-cover bg-center bg-no-repeat py-[44px] sm:py-[56px] md:py-[90px]"
       style={{ backgroundImage: `url(${SOURCE_IMAGES.countersBg})` }}
     >
       <div className="absolute inset-0 bg-overlay/70" />
-      <div className="container-1232 relative grid grid-cols-2 gap-10 lg:grid-cols-4">
+      <div className="container-1232 relative grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-10 lg:grid-cols-4">
         {COUNTER_ITEMS.map((item) => (
           <CounterSingle key={item.labelFr} item={item} active={active} />
         ))}
@@ -566,6 +623,10 @@ export const ParallaxGallery: React.FC<{ images?: string[] }> = ({
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setProgress(1);
+      return;
+    }
     let rafId = 0;
     const update = () => {
       rafId = 0;
@@ -577,7 +638,6 @@ export const ParallaxGallery: React.FC<{ images?: string[] }> = ({
       setProgress((prev) => {
         const next = prev + (p - prev) * 0.35;
         if (Math.abs(p - next) > 0.001) {
-          // keep easing until converged so the gallery never stalls mid-way
           if (!rafId) rafId = requestAnimationFrame(update);
           return next;
         }
@@ -599,10 +659,10 @@ export const ParallaxGallery: React.FC<{ images?: string[] }> = ({
 
   // Phase 1: [0 -> 0.15] frame expansion
   const t1 = Math.min(1, Math.max(0, progress / 0.15));
-  const widthVw = lerp(90, 100, t1);
-  const heightVh = lerp(80, 100, t1);
-  const radiusPx = lerp(48, 0, t1);
-  const borderPx = lerp(4, 0, t1);
+  const widthVw = lerp(92, 100, t1);
+  const heightVh = lerp(82, 100, t1);
+  const radiusPx = lerp(36, 0, t1);
+  const borderPx = lerp(3, 0, t1);
 
   // Phase 2: [0.15 -> 1] 3D plane rotation & column parallax
   const t2 = progress <= 0.15 ? 0 : Math.min(1, (progress - 0.15) / 0.85);
@@ -632,14 +692,14 @@ export const ParallaxGallery: React.FC<{ images?: string[] }> = ({
   return (
     <section
       ref={sectionRef}
-      className="relative h-[210vh] bg-brand-dark md:h-[450vh]"
+      className="relative h-[145vh] bg-brand-dark sm:h-[200vh] md:h-[360vh] lg:h-[420vh]"
     >
-      <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
+      <div className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden">
         <div
           className="relative mx-auto flex max-w-[1920px] items-center justify-center overflow-hidden bg-brand-dark transition-transform duration-75"
           style={{
             width: `${widthVw}vw`,
-            height: `${heightVh}vh`,
+            height: `${heightVh}svh`,
             borderRadius: `${radiusPx}px`,
             borderWidth: `${borderPx}px`,
             borderStyle: 'solid',
@@ -647,11 +707,11 @@ export const ParallaxGallery: React.FC<{ images?: string[] }> = ({
           }}
         >
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center [perspective:1000px]">
-            <div className="absolute inset-0 z-20 shadow-[inset_0_100px_150px_-50px_rgba(9,7,6,1),inset_0_-100px_150px_-50px_rgba(9,7,6,1)]" />
-            <div className="absolute inset-0 z-20 shadow-[inset_150px_0_150px_-50px_rgba(9,7,6,1),inset_-150px_0_150px_-50px_rgba(9,7,6,1)]" />
+            <div className="absolute inset-0 z-20 shadow-[inset_0_80px_120px_-40px_rgba(9,7,6,1),inset_0_-80px_120px_-40px_rgba(9,7,6,1)] md:shadow-[inset_0_100px_150px_-50px_rgba(9,7,6,1),inset_0_-100px_150px_-50px_rgba(9,7,6,1)]" />
+            <div className="absolute inset-0 z-20 shadow-[inset_80px_0_120px_-40px_rgba(9,7,6,1),inset_-80px_0_120px_-40px_rgba(9,7,6,1)] md:shadow-[inset_150px_0_150px_-50px_rgba(9,7,6,1),inset_-150px_0_150px_-50px_rgba(9,7,6,1)]" />
 
             <div
-              className="flex h-[150vh] w-[120vw] origin-center items-center justify-center gap-4 will-change-transform md:gap-6"
+              className="flex h-[140vh] w-[125vw] origin-center items-center justify-center gap-3 will-change-transform sm:gap-4 md:h-[150vh] md:w-[120vw] md:gap-6"
               style={{
                 transformStyle: 'preserve-3d',
                 transform: `translateZ(${transZ}px) rotateX(${rotX}deg) rotateY(${rotY}deg) rotateZ(${rotZ}deg)`,
@@ -660,13 +720,13 @@ export const ParallaxGallery: React.FC<{ images?: string[] }> = ({
               {columns.map((col, colIdx) => (
                 <div
                   key={colIdx}
-                  className="flex w-[22vw] min-w-[200px] flex-col gap-4 md:gap-6"
+                  className="flex w-[22vw] min-w-[140px] flex-col gap-3 sm:min-w-[180px] sm:gap-4 md:min-w-[200px] md:gap-6"
                   style={{ transform: `translateY(${colY[colIdx]}%)` }}
                 >
                   {col.map((imgSrc, rowIdx) => (
                     <div
                       key={`${colIdx}-${rowIdx}`}
-                      className="relative h-[200px] w-full flex-shrink-0 overflow-hidden rounded-2xl shadow-[0_12px_28px_-10px_rgba(9,7,6,0.75)] sm:h-[300px] md:h-[400px]"
+                      className="relative h-[160px] w-full flex-shrink-0 overflow-hidden rounded-2xl shadow-[0_12px_28px_-10px_rgba(9,7,6,0.75)] sm:h-[260px] md:h-[360px]"
                     >
                       <img
                         src={imgSrc}
@@ -702,7 +762,7 @@ const FAN_SLOTS = [
 ];
 
 function getViewportFactor(w: number) {
-  return w < 480 ? 0.28 : w < 640 ? 0.38 : w < 768 ? 0.5 : w < 1024 ? 0.75 : 1;
+  return w < 380 ? 0.22 : w < 480 ? 0.28 : w < 640 ? 0.38 : w < 768 ? 0.5 : w < 1024 ? 0.75 : 1;
 }
 
 export const CardFanCarousel: React.FC<{
@@ -720,6 +780,7 @@ export const CardFanCarousel: React.FC<{
 }) => {
   const [centerIndex, setCenterIndex] = useState(3);
   const [hoveredSlot, setHoveredSlot] = useState<number | null>(null);
+  const touchStartXRef = useRef<number | null>(null);
   const [vw, setVw] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth : 1200
   );
@@ -742,9 +803,23 @@ export const CardFanCarousel: React.FC<{
 
   return (
     <section className="flex w-full flex-col items-center">
-      <div className="w-full overflow-hidden py-16">
+      <div
+        className="w-full overflow-hidden py-8 sm:py-12 md:py-16"
+        onTouchStart={(e) => {
+          touchStartXRef.current = e.touches[0]?.clientX ?? null;
+        }}
+        onTouchEnd={(e) => {
+          if (touchStartXRef.current === null) return;
+          const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
+          const diff = endX - touchStartXRef.current;
+          touchStartXRef.current = null;
+          if (Math.abs(diff) > 36) {
+            rotateFan(diff < 0 ? 'right' : 'left');
+          }
+        }}
+      >
         <div
-          className="relative flex h-[22rem] w-full items-center justify-center sm:h-[28rem] md:h-[34rem] lg:h-[38rem]"
+          className="relative flex h-[21rem] w-full items-center justify-center sm:h-[28rem] md:h-[34rem] lg:h-[38rem]"
           onMouseLeave={() => setHoveredSlot(null)}
         >
           {cards.map((card, cardIdx) => {
@@ -805,23 +880,23 @@ export const CardFanCarousel: React.FC<{
       </div>
 
       {/* Left / Right Fan Controls */}
-      <div className="mt-2 flex items-center gap-4">
+      <div className="mt-2 flex w-full max-w-md items-center justify-center gap-3 px-4 sm:gap-4">
         <button
           type="button"
           onClick={() => rotateFan('left')}
           aria-label="Carte précédente"
-          className="flex size-11 items-center justify-center rounded-full border border-gold/50 bg-surface text-brand shadow-sm transition-colors hover:bg-brand hover:text-text-light cursor-pointer"
+          className="flex size-11 shrink-0 items-center justify-center rounded-full border border-gold/50 bg-surface text-brand shadow-sm transition-colors hover:bg-brand hover:text-text-light cursor-pointer"
         >
           <ChevronLeft className="size-5" />
         </button>
-        <span className="font-serif text-[16px] text-brand">
+        <span className="min-w-0 flex-1 text-center font-serif text-[14px] leading-snug text-brand sm:flex-initial sm:text-[16px]">
           {cards[centerIndex]?.title}
         </span>
         <button
           type="button"
           onClick={() => rotateFan('right')}
           aria-label="Carte suivante"
-          className="flex size-11 items-center justify-center rounded-full border border-gold/50 bg-surface text-brand shadow-sm transition-colors hover:bg-brand hover:text-text-light cursor-pointer"
+          className="flex size-11 shrink-0 items-center justify-center rounded-full border border-gold/50 bg-surface text-brand shadow-sm transition-colors hover:bg-brand hover:text-text-light cursor-pointer"
         >
           <ChevronRight className="size-5" />
         </button>
@@ -882,7 +957,7 @@ const FibonacciSphereGallery: React.FC<{
   useEffect(() => {
     const measure = () => {
       const w = containerRef.current?.clientWidth ?? maxSize;
-      setSize(Math.min(maxSize, Math.max(300, w)));
+      setSize(Math.min(maxSize, Math.max(240, w)));
     };
     measure();
     window.addEventListener('resize', measure);
@@ -955,7 +1030,7 @@ const FibonacciSphereGallery: React.FC<{
     return () => document.removeEventListener('keydown', onKey);
   }, [lightboxImg]);
 
-  const radius = 0.42 * size;
+  const radius = 0.38 * size;
   const baseTile = size * tileScale;
 
   const startDrag = (clientX: number, clientY: number) => {
@@ -1062,9 +1137,9 @@ const FibonacciSphereGallery: React.FC<{
                 type="button"
                 onClick={() => setLightboxImg(null)}
                 aria-label="Fermer"
-                className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-brand/80 text-text-light transition-colors hover:bg-brand cursor-pointer"
+                className="absolute right-3 top-3 flex size-11 items-center justify-center rounded-full bg-brand/85 text-text-light transition-colors hover:bg-brand cursor-pointer"
               >
-                <X className="size-4" />
+                <X className="size-5" />
               </button>
             </div>
           </div>,
@@ -1080,6 +1155,15 @@ export const GalleryViews: React.FC<{ images?: string[] }> = ({
   const { t } = useLang();
   const [view, setView] = useState<'sphere' | 'grid'>('sphere');
   const [gridLightbox, setGridLightbox] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!gridLightbox) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setGridLightbox(null);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [gridLightbox]);
 
   return (
     <div>
@@ -1167,9 +1251,9 @@ export const GalleryViews: React.FC<{ images?: string[] }> = ({
                 type="button"
                 onClick={() => setGridLightbox(null)}
                 aria-label="Fermer"
-                className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-brand/80 text-text-light transition-colors hover:bg-brand cursor-pointer"
+                className="absolute right-3 top-3 flex size-11 items-center justify-center rounded-full bg-brand/85 text-text-light transition-colors hover:bg-brand cursor-pointer"
               >
-                <X className="size-4" />
+                <X className="size-5" />
               </button>
             </div>
           </div>,
@@ -1188,17 +1272,19 @@ export const SubpageHeroBanner: React.FC<{
   subtitle?: string;
 }> = ({ title, bgImage, subtitle }) => (
   <section
-    className="relative flex min-h-[300px] items-end justify-center overflow-hidden bg-cover bg-center bg-no-repeat pb-10 md:min-h-[420px] md:pb-16"
+    className="relative flex min-h-[280px] items-end justify-center overflow-hidden bg-cover bg-center bg-no-repeat pt-32 pb-10 sm:min-h-[340px] sm:pt-36 sm:pb-12 md:min-h-[420px] md:pt-44 md:pb-16"
     style={{ backgroundImage: `url(${bgImage})` }}
   >
     <div className="absolute inset-0 bg-overlay/60" />
-    <div className="relative px-4 text-center animate-fade-in-down">
-      <h1 className="section-title-light text-[56px] leading-[1.1] sm:text-[86.4px]">
+    <div className="relative max-w-4xl px-4 text-center animate-fade-in-down">
+      <h1 className="section-title-light text-[38px] leading-[1.1] break-words sm:text-[58px] md:text-[74px] lg:text-[86.4px]">
         {title}
       </h1>
       <hr className="rule-gold mt-4" />
       {subtitle && (
-        <p className="mt-3 font-serif text-[18px] text-text-light/90">{subtitle}</p>
+        <p className="mt-3 font-serif text-[15px] text-text-light/90 sm:text-[18px]">
+          {subtitle}
+        </p>
       )}
     </div>
   </section>
