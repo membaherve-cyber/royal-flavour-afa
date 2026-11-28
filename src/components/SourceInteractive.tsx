@@ -367,111 +367,145 @@ export const ParallaxImage: React.FC<{
 };
 
 /* ============================================================================
-   6. HERO SECTION (Unblocked, Dark-Proof 100% Responsive Full-Bleed Video Hero)
+   6. SCROLL HERO (scroll-driven, never locked: the clip starts when the visitor starts
+   scrolling, follows the scroll, rests on her smile, then the page carries on)
    Features Royal Flavors by Afah's founder in the catering kitchen
    ============================================================================ */
+// The hero clip (white-cap version) is bundled into the page itself, so it travels inside
+// index.html and can never go missing from a deployment. If the bundled copy is absent the
+// separate ./videos/chef-hero.mp4 file is used instead. The poster (first frame of the clip,
+// also bundled) is always painted underneath, so the hero can never turn into a dark box.
+const HERO_VIDEO_BUNDLED: string | undefined = Object.values(
+  import.meta.glob<string>('../assets/chef-hero.mp4', { eager: true, query: '?url', import: 'default' })
+)[0];
+const HERO_VIDEO_FALLBACK = './videos/chef-hero.mp4';
+// Extra scroll distance (in screen heights) over which the clip plays, start to smile.
+const HERO_RUNWAY_SVH = 170;
+
 export const ScrollHero: React.FC = () => {
+  const { t } = useLang();
+  const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [videoVisible, setVideoVisible] = useState(false);
-  const [videoFailed, setVideoFailed] = useState(false);
+  const targetRef = useRef(0); // where the scroll position says the clip should be (0..1)
+  const shownRef = useRef(0); // eased position actually shown
+  const rafRef = useRef(0);
+  const [src, setSrc] = useState<string>(HERO_VIDEO_BUNDLED && !HERO_VIDEO_BUNDLED.startsWith('data:') ? HERO_VIDEO_BUNDLED : HERO_VIDEO_FALLBACK);
+  const [started, setStarted] = useState(false);
+  const [reduced] = useState<boolean>(
+    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
 
-  const isReduced =
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const tryPlay = useCallback(() => {
-    const video = videoRef.current;
-    if (!video || isReduced) return;
-    video.defaultMuted = true;
-    video.muted = true;
-
-    const playPromise = video.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
-        // Poster <img> stays visible cleanly if autoplay is restricted
-      });
-    }
-  }, [isReduced]);
-
-  const confirmVideoFrame = useCallback(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (
-      video.readyState >= 2 &&
-      video.videoWidth > 0 &&
-      video.videoHeight > 0 &&
-      video.currentTime > 0.05 &&
-      !video.paused
-    ) {
-      setVideoVisible(true);
-    }
+  // Bundled data URI -> blob URL (reliable seeking in every browser, incl. iOS Safari)
+  useEffect(() => {
+    if (!HERO_VIDEO_BUNDLED || !HERO_VIDEO_BUNDLED.startsWith('data:')) return;
+    let objectUrl = '';
+    let cancelled = false;
+    fetch(HERO_VIDEO_BUNDLED)
+      .then((r) => r.blob())
+      .then((blob) => {
+        if (cancelled) return;
+        objectUrl = URL.createObjectURL(blob);
+        setSrc(objectUrl);
+      })
+      .catch(() => setSrc(HERO_VIDEO_FALLBACK));
+    return () => {
+      cancelled = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
   }, []);
 
+  // Scroll-driven playback. The page scrolls natively (nothing is locked): the clip starts when
+  // the visitor starts scrolling, follows the scroll, rests on her smile, then the page carries on.
   useEffect(() => {
-    if (!isReduced) {
-      tryPlay();
-    }
-  }, [isReduced, tryPlay]);
+    const video = videoRef.current;
+    const section = sectionRef.current;
+    if (!video || !section) return;
+    video.pause();
+
+    const apply = () => {
+      rafRef.current = 0;
+      const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 0;
+      if (dur) {
+        const diff = targetRef.current - shownRef.current;
+        shownRef.current = Math.abs(diff) < 0.0015 ? targetRef.current : shownRef.current + diff * 0.22;
+        const time = shownRef.current * Math.max(0, dur - 0.04);
+        if (Math.abs(video.currentTime - time) > 0.02) video.currentTime = time;
+      }
+      if (!dur || Math.abs(targetRef.current - shownRef.current) > 0.0015) {
+        rafRef.current = requestAnimationFrame(apply);
+      }
+    };
+
+    const update = () => {
+      if (reduced) {
+        targetRef.current = 1;
+      } else {
+        const rect = section.getBoundingClientRect();
+        const run = rect.height - window.innerHeight;
+        targetRef.current = run > 0 ? Math.min(1, Math.max(0, -rect.top / run)) : 0;
+        if (targetRef.current > 0.01) setStarted(true);
+      }
+      if (!rafRef.current) rafRef.current = requestAnimationFrame(apply);
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    video.addEventListener('loadedmetadata', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      video.removeEventListener('loadedmetadata', update);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
+    };
+  }, [reduced, src]);
 
   return (
     <section
+      ref={sectionRef}
       id="hero"
       aria-label="Royal Flavors by Afah — Chef Afah cinematic introduction"
-      className="relative h-[62svh] min-h-[380px] max-h-[960px] w-full overflow-hidden bg-background sm:h-[78svh] md:h-[85svh] lg:h-[92svh] xl:h-screen"
+      className="relative w-full"
+      style={{ height: reduced ? '100svh' : `${100 + HERO_RUNWAY_SVH}svh` }}
     >
-      <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-background">
-        {/* Bundled inlined Chef Afah hero still — renders instantaneously with zero network or dark flash */}
-        <img
-          src={chefHeroPoster}
-          alt="Chef Afah — Royal Flavors by Afah"
-          className="absolute inset-0 h-full w-full object-cover object-[50%_20%] md:object-center select-none"
+      <div
+        className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[var(--hero-fallback)] bg-cover bg-center"
+        style={{ backgroundImage: `url(${chefHeroPoster})` }}
+      >
+        <video
+          ref={videoRef}
+          src={src}
+          poster={chefHeroPoster}
+          muted
+          playsInline
+          preload="auto"
+          disablePictureInPicture
+          controls={false}
+          className="absolute inset-0 h-full w-full object-cover object-center select-none"
+          aria-label="Chef Afah lowers her gaze over the tray, then lifts her eyes and smiles at the visitor as the camera zooms in"
         />
-
-        {!isReduced && !videoFailed && (
-          <video
-            ref={videoRef}
-            poster={chefHeroPoster}
-            muted
-            loop
-            playsInline
-            preload="auto"
-            disablePictureInPicture
-            controls={false}
-            autoPlay
-            onCanPlay={tryPlay}
-            onPlaying={confirmVideoFrame}
-            onTimeUpdate={confirmVideoFrame}
-            onError={() => {
-              setVideoVisible(false);
-              setVideoFailed(true);
-            }}
-            className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_20%] md:object-center select-none transition-opacity duration-300 ${
-              videoVisible ? 'opacity-100' : 'opacity-0'
-            }`}
-            aria-label="Chef Afah lowers her gaze over the tray, then lifts her eyes and smiles at the visitor as the camera zooms in"
-          >
-            <source src="./videos/chef-hero.mp4" type="video/mp4" />
-            <source src="./videos/chef-hero.webm" type="video/webm" />
-            <source
-              src="https://royal-flavour-afa.vercel.app/videos/chef-hero.mp4"
-              type="video/mp4"
-            />
-            <source
-              src="https://cdn.jsdelivr.net/gh/membaherve-cyber/royal-flavour-afa@main/public/videos/chef-hero.mp4"
-              type="video/mp4"
-              onError={() => {
-                setVideoVisible(false);
-                setVideoFailed(true);
-              }}
-            />
-          </video>
-        )}
-
-        {/* Light top gradient scrim only behind transparent navbar links */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/35 via-black/10 to-transparent"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            opacity: 0.28,
+            background: 'radial-gradient(ellipse at center, transparent 42%, rgba(9,7,6,0.55) 100%)',
+          }}
         />
+        {!reduced && (
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 select-none transition-opacity duration-500 ${
+              started ? 'opacity-0' : 'opacity-100'
+            }`}
+          >
+            <p className="font-body text-[12px] uppercase tracking-[0.22em] text-text-light/90">
+              {t('Faites défiler', 'Scroll down')}
+            </p>
+            <div className="h-8 w-px animate-pulse bg-text-light/60" />
+          </div>
+        )}
       </div>
     </section>
   );
