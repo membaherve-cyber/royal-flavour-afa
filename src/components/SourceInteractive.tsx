@@ -368,47 +368,79 @@ export const ParallaxImage: React.FC<{
 };
 
 /* ============================================================================
-   6. HERO SECTION (Plays-on-Scroll White-Cap Video Hero — Stops on Smile)
-   - Never loops over and over
+   6. HERO SECTION (Auto-Playing White-Cap Video Hero — Plays Once, Stops on Smile)
+   - PLAYS AUTOMATICALLY the moment the video is loaded, so the hero is
+     genuinely animated on first paint (muted + playsInline = allowed everywhere)
+   - Plays exactly ONCE — never loops over and over
+   - Stops itself on Chef Afah's smiling frame
    - Never locks scroll and never shows an "Ignorer l'intro" blocker
-   - Holds frame 0 while idle; begins PLAYING the moment the user starts
-     scrolling; pauses itself on Chef Afah's smiling frame; scrolling then
-     simply continues down the page
+   - Scrolling simply continues down the page at any time
    ============================================================================ */
 const SMILE_STOP_SEC = 9.79;
 
 export const ScrollHero: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const startedRef = useRef(false);
-  const [videoReady, setVideoReady] = useState(false);
+  const playAttemptedRef = useRef(false);
+  const [videoVisible, setVideoVisible] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
-  const [smileReached, setSmileReached] = useState(false);
 
   const isReduced =
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Actually PLAY the clip (real animation) once the user starts scrolling
-  useEffect(() => {
-    if (isReduced) return;
+  const attemptPlay = useCallback(() => {
+    if (isReduced || playAttemptedRef.current) return;
+    const video = videoRef.current;
+    if (!video) return;
+    playAttemptedRef.current = true;
 
-    const beginPlayback = () => {
-      const video = videoRef.current;
-      if (!video || startedRef.current || video.readyState < 2) return;
-      startedRef.current = true;
-      window.removeEventListener('scroll', beginPlayback);
-      const promise = video.play();
-      if (promise && typeof promise.catch === 'function') {
-        promise.catch(() => {
-          // Autoplay policy refused: the poster still is already on screen,
-          // so the hero simply stays on the elegant opening frame
-        });
-      }
-    };
-
-    window.addEventListener('scroll', beginPlayback, { passive: true });
-    return () => window.removeEventListener('scroll', beginPlayback);
+    video.defaultMuted = true;
+    video.muted = true;
+    const promise = video.play();
+    if (promise && typeof promise.catch === 'function') {
+      promise.catch(() => {
+        // A browser refused autoplay: allow a retry on the very next user
+        // gesture (scroll / click / touch) so the hero still animates.
+        playAttemptedRef.current = false;
+        const retry = () => {
+          playAttemptedRef.current = true;
+          window.removeEventListener('scroll', retry);
+          window.removeEventListener('pointerdown', retry);
+          window.removeEventListener('touchstart', retry);
+          const p2 = video.play();
+          if (p2 && typeof p2.catch === 'function') p2.catch(() => undefined);
+        };
+        window.addEventListener('scroll', retry, { passive: true, once: true });
+        window.addEventListener('pointerdown', retry, { once: true });
+        window.addEventListener('touchstart', retry, { once: true });
+      });
+    }
   }, [isReduced]);
+
+  // Play as soon as the first frame is actually decodable & paintable
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || isReduced) return;
+
+    const onCanPlay = () => {
+      setVideoVisible(true);
+      attemptPlay();
+    };
+    const onPlaying = () => setVideoVisible(true);
+
+    video.addEventListener('canplay', onCanPlay);
+    video.addEventListener('playing', onPlaying);
+    // Also try immediately in case the media is already buffered
+    if (video.readyState >= 3) {
+      setVideoVisible(true);
+      attemptPlay();
+    }
+
+    return () => {
+      video.removeEventListener('canplay', onCanPlay);
+      video.removeEventListener('playing', onPlaying);
+    };
+  }, [isReduced, attemptPlay]);
 
   // Pause for good on the smiling frame — the clip never loops
   useEffect(() => {
@@ -417,27 +449,28 @@ export const ScrollHero: React.FC = () => {
     const onTimeUpdate = () => {
       if (video.currentTime >= SMILE_STOP_SEC - 0.03) {
         video.pause();
-        setSmileReached(true);
       }
     };
     video.addEventListener('timeupdate', onTimeUpdate);
     return () => video.removeEventListener('timeupdate', onTimeUpdate);
-  }, [videoReady]);
+  }, [videoVisible]);
 
-  const onLoadedVideo = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.defaultMuted = true;
-    video.muted = true;
-    video.currentTime = 0;
-    video.pause();
-    if (video.videoWidth > 0 && video.videoHeight > 0) {
-      setVideoReady(true);
-    }
-  };
+  // Safety net: if autoplay is refused outright, retry on first interaction
+  useEffect(() => {
+    if (isReduced) return;
+    const onFirstGesture = () => attemptPlay();
+    window.addEventListener('scroll', onFirstGesture, { passive: true, once: true });
+    window.addEventListener('pointerdown', onFirstGesture, { once: true });
+    window.addEventListener('touchstart', onFirstGesture, { once: true });
+    return () => {
+      window.removeEventListener('scroll', onFirstGesture);
+      window.removeEventListener('pointerdown', onFirstGesture);
+      window.removeEventListener('touchstart', onFirstGesture);
+    };
+  }, [isReduced, attemptPlay]);
 
-  // The still only fades in as a safety net when the video can't play at all
-  const smileStillOpacity = videoFailed ? 1 : smileReached ? 1 : 0;
+  // The smiling still only fades in as a safety net when the video can't play
+  const smileStillOpacity = videoFailed ? 1 : 0;
 
   return (
     <section
@@ -452,7 +485,7 @@ export const ScrollHero: React.FC = () => {
           alt="Chef Afah — Royal Flavors by Afah"
           className="absolute inset-0 h-full w-full object-cover object-[50%_20%] md:object-center select-none"
         />
-        {/* Safety-net smiling still (used only if the video cannot load) */}
+        {/* Safety-net smiling still (only shown if the video cannot load at all) */}
         <img
           src={chefHeroSmile}
           alt=""
@@ -470,17 +503,14 @@ export const ScrollHero: React.FC = () => {
             preload="auto"
             disablePictureInPicture
             controls={false}
-            autoPlay={false}
+            autoPlay
             loop={false}
-            onLoadedMetadata={onLoadedVideo}
-            onLoadedData={onLoadedVideo}
-            onCanPlay={() => setVideoReady(true)}
             onError={() => {
-              setVideoReady(false);
+              setVideoVisible(false);
               setVideoFailed(true);
             }}
             className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_20%] md:object-center select-none transition-opacity duration-300 ${
-              videoReady ? 'opacity-100' : 'opacity-0'
+              videoVisible ? 'opacity-100' : 'opacity-0'
             }`}
             aria-label="Chef Afah lowers her gaze over the tray, then lifts her eyes and smiles at the visitor as the camera zooms in"
           >
@@ -489,10 +519,6 @@ export const ScrollHero: React.FC = () => {
             <source
               src="https://cdn.jsdelivr.net/gh/membaherve-cyber/royal-flavour-afa@main/public/videos/chef-hero.mp4"
               type="video/mp4"
-              onError={() => {
-                setVideoReady(false);
-                setVideoFailed(true);
-              }}
             />
           </video>
         )}
