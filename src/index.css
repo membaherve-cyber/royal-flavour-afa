@@ -139,6 +139,12 @@
 .bg-background\/85 {
   background-color: color-mix(in srgb, var(--background) 85%, transparent);
 }
+.bg-surface\/80 {
+  background-color: color-mix(in srgb, var(--surface) 80%, transparent);
+}
+.bg-surface\/90 {
+  background-color: color-mix(in srgb, var(--surface) 90%, transparent);
+}
 .bg-surface\/70 {
   background-color: color-mix(in srgb, var(--surface) 70%, transparent);
 }
@@ -154,6 +160,9 @@
 
 .text-brand {
   color: var(--brand);
+}
+.text-brand-dark {
+  color: var(--brand-dark);
 }
 .text-gold {
   color: var(--gold);

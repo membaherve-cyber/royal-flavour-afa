@@ -130,7 +130,7 @@ export const Shell: React.FC<ShellProps> = ({
     .filter((d): d is NonNullable<typeof d> => Boolean(d));
 
   return (
-    <div className="min-h-full flex flex-col overflow-x-hidden bg-background text-text-dark">
+    <div className="min-h-full flex flex-col overflow-x-clip bg-background text-text-dark">
       {/* Skip link */}
       <a
         href="#main-content"
@@ -169,7 +169,7 @@ export const Shell: React.FC<ShellProps> = ({
           {/* Desktop Navigation */}
           <nav
             aria-label={t('Navigation principale', 'Main navigation')}
-            className="hidden lg:block"
+            className="hidden xl:block"
           >
             <ul className="flex flex-wrap items-center justify-end gap-x-5 gap-y-1">
               {NAV_LINKS.map((item) => {
@@ -288,7 +288,7 @@ export const Shell: React.FC<ShellProps> = ({
           </nav>
 
           {/* Mobile Controls: Quick FR/EN Switch + Hamburger */}
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-2 xl:hidden">
             <div
               role="group"
               aria-label={t('Choisir la langue', 'Select language')}
@@ -347,7 +347,7 @@ export const Shell: React.FC<ShellProps> = ({
       {mobileMenuOpen &&
         typeof document !== 'undefined' &&
         createPortal(
-          <div className="fixed inset-0 z-50 lg:hidden">
+          <div className="fixed inset-0 z-50 xl:hidden">
             <button
               type="button"
               aria-label={t('Fermer le menu', 'Close menu')}

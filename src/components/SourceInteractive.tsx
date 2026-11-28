@@ -14,6 +14,7 @@ import {
 import royalFlavorsLogo from '../assets/royal-flavors-logo.png';
 import chargeeAfahMain from '../assets/chargee-afah-main.jpg';
 import chargeeAfahDetail from '../assets/chargee-afah-detail.jpg';
+import chefHeroPoster from '../assets/chef-hero-poster.jpg';
 import { useLang } from '../i18n/LanguageContext';
 
 export const SOURCE_BASE = 'https://tout-est-grace.com';
@@ -343,174 +344,67 @@ export const ParallaxImage: React.FC<{
    6. SCROLL HERO (300vh Sticky Scroll-Driven Cinematic Dolly-In Canvas)
    Features Royal Flavors by Afah's founder in the catering kitchen
    ============================================================================ */
+// Hero video sources, tried in order. The poster (first frame of the same video, bundled
+// into the page) is always painted underneath, so the hero can never turn into a dark box
+// if a video file is missing from the deployment.
+const HERO_VIDEO_SOURCES = [
+  './videos/chef-hero.mp4',
+  'https://cdn.jsdelivr.net/gh/membaherve-cyber/royal-flavour-afa@main/public/videos/chef-hero.mp4',
+];
+
 export const ScrollHero: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const frameRef = useRef<HTMLDivElement>(null);
-  const progressBarRef = useRef<HTMLDivElement>(null);
-  const progressRef = useRef(0);
-  const rafRef = useRef(0);
-  const videoDurationRef = useRef(0);
-  const pendingSeekRef = useRef<number | null>(null);
-  const [locked, setLocked] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  });
-  const [renderP, setRenderP] = useState(0);
 
-  useEffect(() => {
-    if (!locked) return;
-    const body = document.body;
-    const root = document.documentElement;
-    const prevBodyOverflow = body.style.overflow;
-    const prevRootOverflow = root.style.overflow;
-    body.style.overflow = 'hidden';
-    root.style.overflow = 'hidden';
-
-    const consume = (deltaPx: number) => {
-      progressRef.current = Math.min(1, Math.max(0, progressRef.current + deltaPx / 850));
-      pendingSeekRef.current = progressRef.current;
-      setRenderP(progressRef.current);
-    };
-
-    const onWheel = (e: WheelEvent) => {
-      if (progressRef.current >= 1) return;
-      e.preventDefault();
-      const delta = Math.sign(e.deltaY) * Math.min(Math.abs(e.deltaY), 140);
-      consume(delta);
-    };
-    const onTouchStart = (e: TouchEvent) => {
-      (e.currentTarget as HTMLElement).dataset.touchY = String(e.touches[0].clientY);
-    };
-    const onTouchMove = (e: TouchEvent) => {
-      if (progressRef.current >= 1) return;
-      const el = e.currentTarget as HTMLElement;
-      const prev = Number(el.dataset.touchY ?? e.touches[0].clientY);
-      const delta = prev - e.touches[0].clientY;
-      el.dataset.touchY = String(e.touches[0].clientY);
-      if (Math.abs(delta) > 1) {
-        e.preventDefault();
-        consume(delta * 1.35);
-      }
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (progressRef.current >= 1) return;
-      const keys = ['ArrowDown', 'PageDown', ' ', 'ArrowUp', 'PageUp', 'Home', 'End'];
-      if (keys.includes(e.key)) {
-        e.preventDefault();
-        if (e.key === 'End') consume(1e9);
-        else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'Home') consume(-320);
-        else consume(360);
-      }
-    };
-
-    window.addEventListener('wheel', onWheel, { passive: false });
-    window.addEventListener('touchstart', onTouchStart as any, { passive: true });
-    window.addEventListener('touchmove', onTouchMove as any, { passive: false });
-    window.addEventListener('keydown', onKey);
-
-    return () => {
-      body.style.overflow = prevBodyOverflow;
-      root.style.overflow = prevRootOverflow;
-      window.removeEventListener('wheel', onWheel);
-      window.removeEventListener('touchstart', onTouchStart as any);
-      window.removeEventListener('touchmove', onTouchMove as any);
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [locked]);
-
-  useEffect(() => {
-    if (locked && renderP >= 0.999) {
-      const t = window.setTimeout(() => setLocked(false), 450);
-      return () => window.clearTimeout(t);
-    }
-  }, [locked, renderP]);
-
-  // Seek the video to the scroll-mapped time with rAF smoothing
+  // The intro is no longer locked: the page scrolls freely from the first frame.
+  // The cinematic clip simply plays once (muted, inline) and rests on its last frame.
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    const seek = () => {
-      const target = pendingSeekRef.current;
-      if (target === null) {
-        rafRef.current = 0;
-        return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const settle = () => {
+      if (reduced && video.duration && !Number.isNaN(video.duration)) {
+        video.currentTime = Math.max(0, video.duration - 0.05);
       }
-      const dur = videoDurationRef.current || video.duration;
-      if (!dur || Number.isNaN(dur)) {
-        rafRef.current = requestAnimationFrame(seek);
-        return;
-      }
-      const currentT = video.currentTime;
-      const targetT = target * Math.max(0, dur - 0.033);
-      const diff = targetT - currentT;
-      const step = Math.abs(diff) > 0.5 ? diff * 0.35 : diff * 0.55;
-      video.currentTime = currentT + step;
-      if (Math.abs(targetT - video.currentTime) < 0.033) {
-        video.currentTime = targetT;
-        pendingSeekRef.current = null;
-        rafRef.current = 0;
-        return;
-      }
-      rafRef.current = requestAnimationFrame(seek);
     };
-    if (!rafRef.current) rafRef.current = requestAnimationFrame(seek);
-  }, [renderP]);
-
-  // Update progress bar width imperatively to avoid extra renders
-  useEffect(() => {
-    if (progressBarRef.current) {
-      progressBarRef.current.style.width = `${renderP * 100}%`;
+    if (reduced) {
+      if (video.readyState >= 1) settle();
+      video.addEventListener('loadedmetadata', settle);
+      return () => video.removeEventListener('loadedmetadata', settle);
     }
-  }, [renderP]);
-
-  const onLoadedMetadata = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    videoDurationRef.current = video.duration;
-    // Ensure the first frame renders immediately
-    video.currentTime = 0;
-    video.pause();
-  };
-
-  const skip = () => {
-    progressRef.current = 1;
-    pendingSeekRef.current = 1;
-    setRenderP(1);
-    setLocked(false);
-  };
-
-  const isReduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tryPlay = () => {
+      const p = video.play();
+      if (p && typeof p.catch === 'function') p.catch(() => undefined);
+    };
+    tryPlay();
+    video.addEventListener('canplay', tryPlay, { once: true });
+    return () => video.removeEventListener('canplay', tryPlay);
+  }, []);
 
   return (
     <section
-      ref={sectionRef}
       id="hero"
       aria-label="Royal Flavors by Afah — Chef Afah cinematic introduction"
-      className={
-        locked
-          ? 'fixed inset-0 z-[80] h-screen w-full overflow-hidden bg-[var(--hero-fallback)]'
-          : 'relative h-screen w-full overflow-hidden bg-[var(--hero-fallback)]'
-      }
+      className="relative h-[100svh] min-h-[420px] w-full overflow-hidden bg-[var(--hero-fallback)] bg-cover bg-center"
+      style={{ backgroundImage: `url(${chefHeroPoster})` }}
     >
-      <div className="relative h-full w-full overflow-hidden flex items-center justify-center bg-[var(--hero-fallback)]">
-        <div
-          ref={frameRef}
-          className="relative h-full w-full will-change-transform"
-        >
+      <div className="relative h-full w-full overflow-hidden flex items-center justify-center">
+        <div className="relative h-full w-full">
           <video
             ref={videoRef}
-            src="./videos/chef-hero.mp4"
+            poster={chefHeroPoster}
             muted
             playsInline
+            autoPlay
             preload="auto"
             disablePictureInPicture
             controls={false}
-            autoPlay={false}
-            onLoadedMetadata={onLoadedMetadata}
             className="absolute inset-0 h-full w-full object-cover object-center select-none"
             aria-label="Chef Afah lowers her gaze over the tray, then lifts her eyes and smiles at the visitor as the camera zooms in"
-          />
+          >
+            {HERO_VIDEO_SOURCES.map((src) => (
+              <source key={src} src={src} type="video/mp4" />
+            ))}
+          </video>
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
@@ -521,30 +415,6 @@ export const ScrollHero: React.FC = () => {
             }}
           />
         </div>
-
-        {locked && !isReduced && (
-          <>
-            <div className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 select-none">
-              <p className="font-body text-[12px] uppercase tracking-[0.22em] text-text-light/90">
-                Faites défiler
-              </p>
-              <div className="h-[3px] w-40 bg-text-light/25 overflow-hidden rounded-full">
-                <div
-                  ref={progressBarRef}
-                  className="h-full bg-gold"
-                  style={{ width: '0%' }}
-                />
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={skip}
-              className="absolute bottom-6 right-6 px-4 py-2 border border-gold/60 bg-brand-dark/60 backdrop-blur-sm text-gold font-body text-[11px] uppercase tracking-[0.18em] hover:bg-brand/80 hover:border-gold transition-colors"
-            >
-              Ignorer l’intro
-            </button>
-          </>
-        )}
       </div>
     </section>
   );
@@ -704,7 +574,15 @@ export const ParallaxGallery: React.FC<{ images?: string[] }> = ({
       const rect = el.getBoundingClientRect();
       const total = rect.height - window.innerHeight;
       const p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
-      setProgress((prev) => prev + (p - prev) * 0.35);
+      setProgress((prev) => {
+        const next = prev + (p - prev) * 0.35;
+        if (Math.abs(p - next) > 0.001) {
+          // keep easing until converged so the gallery never stalls mid-way
+          if (!rafId) rafId = requestAnimationFrame(update);
+          return next;
+        }
+        return p;
+      });
     };
     const onScroll = () => {
       if (!rafId) rafId = requestAnimationFrame(update);
