@@ -40,6 +40,9 @@ export interface QuotationDraft {
 }
 
 export class HybridAIEngine {
+  /** Conversation UUID returned by /api/chatbot/message (keeps server-side context). */
+  private static conversationUuid: string = '';
+
   private static quoteDraft: QuotationDraft = {
     selectedDishes: [],
   };
@@ -49,7 +52,7 @@ export class HybridAIEngine {
    */
   public static async processMessage(
     userMessage: string,
-    history: ChatMessage[],
+    _history: ChatMessage[],
     lang: 'fr' | 'en' = 'fr'
   ): Promise<AIResponsePayload> {
     const startTime = performance.now();
@@ -75,46 +78,48 @@ export class HybridAIEngine {
       };
     }
 
-    // Layer 2: Groq (Primary External AI)
-    const groqKey = import.meta.env.VITE_GROQ_API_KEY || '';
-    if (groqKey) {
-      try {
-        const groqResult = await this.callGroq(cleanMsg, history, lang, groqKey);
-        if (groqResult) {
-          const latency = Math.round(performance.now() - startTime);
-          return {
-            content: groqResult,
-            provider: 'groq',
-            model: 'llama-3.3-70b-versatile',
-            latencyMs: latency,
-            dishSuggestions: dishSuggestions.length > 0 ? dishSuggestions : undefined,
-            quoteRecap: this.checkQuoteReadiness(cleanMsg, lang),
-          };
-        }
-      } catch (err) {
-        console.warn('Groq provider error, initiating failover to Gemini...', err);
-      }
-    }
+    // Layer 2 + 3: Server-side AI Gateway (Groq primary -> Gemini secondary).
+    // The browser NEVER contacts Groq or Gemini directly: no VITE_*_API_KEY is
+    // read here, so API keys stay on the server (spec section 2.2). Failover,
+    // circuit breakers, rate limits, token budgets and the verified knowledge
+    // fallback all happen inside the Laravel AIGateway at /api/chatbot/message.
+    try {
+      const csrfMeta = document.querySelector('meta[name="csrf-token"]');
+      const res = await fetch('/api/chatbot/message', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+          'X-CSRF-TOKEN': csrfMeta?.getAttribute('content') || '',
+          'X-Chatbot-Lang': lang,
+        },
+        credentials: 'same-origin',
+        body: JSON.stringify({
+          uuid: this.conversationUuid,
+          message: cleanMsg,
+          language: lang,
+        }),
+      });
 
-    // Layer 3: Google Gemini (Secondary External AI)
-    const geminiKey = import.meta.env.VITE_GEMINI_API_KEY || '';
-    if (geminiKey) {
-      try {
-        const geminiResult = await this.callGemini(cleanMsg, history, lang, geminiKey);
-        if (geminiResult) {
-          const latency = Math.round(performance.now() - startTime);
-          return {
-            content: geminiResult,
-            provider: 'gemini',
-            model: 'gemini-2.5-flash',
-            latencyMs: latency,
-            dishSuggestions: dishSuggestions.length > 0 ? dishSuggestions : undefined,
-            quoteRecap: this.checkQuoteReadiness(cleanMsg, lang),
-          };
-        }
-      } catch (err) {
-        console.warn('Gemini provider error, using local knowledge fallback...', err);
+      if (res.ok) {
+        const data = await res.json();
+        if (data.uuid) this.conversationUuid = data.uuid;
+
+        const latency = Math.round(performance.now() - startTime);
+        return {
+          content: data.reply,
+          provider: data.provider,
+          model: data.provider === 'groq' ? 'openai/gpt-oss-120b'
+               : data.provider === 'gemini' ? 'gemini-2.5-flash'
+               : data.provider,
+          latencyMs: latency,
+          dishSuggestions: dishSuggestions.length > 0 ? dishSuggestions : undefined,
+          quoteRecap: this.checkQuoteReadiness(cleanMsg, lang),
+        };
       }
+      console.warn(`AI Gateway returned HTTP ${res.status}; using verified knowledge fallback...`);
+    } catch (err) {
+      console.warn('AI Gateway unreachable; using verified knowledge fallback...', err);
     }
 
     // Layer 4: Verified Local Knowledge Fallback
@@ -274,96 +279,6 @@ export class HybridAIEngine {
     return matches;
   }
 
-  /**
-   * Layer 2: Call Groq Chat Completions API.
-   */
-  private static async callGroq(
-    userMessage: string,
-    history: ChatMessage[],
-    lang: 'fr' | 'en',
-    apiKey: string
-  ): Promise<string | null> {
-    const systemPrompt = this.buildSystemPrompt(lang);
-    const messages = [
-      { role: 'system', content: systemPrompt },
-      ...history.slice(-6).map((h) => ({ role: h.role, content: h.content })),
-      { role: 'user', content: userMessage },
-    ];
-
-    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
-        messages,
-        temperature: 0.5,
-        max_tokens: 450,
-      }),
-    });
-
-    if (!res.ok) {
-      throw new Error(`Groq HTTP ${res.status}`);
-    }
-
-    const data = await res.json();
-    return data.choices?.[0]?.message?.content || null;
-  }
-
-  /**
-   * Layer 3: Call Google Gemini OpenAI-compatible Chat Completions API.
-   */
-  private static async callGemini(
-    userMessage: string,
-    history: ChatMessage[],
-    lang: 'fr' | 'en',
-    apiKey: string
-  ): Promise<string | null> {
-    const systemPrompt = this.buildSystemPrompt(lang);
-    const messages = [
-      { role: 'system', content: systemPrompt },
-      ...history.slice(-6).map((h) => ({ role: h.role, content: h.content })),
-      { role: 'user', content: userMessage },
-    ];
-
-    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: 'gemini-2.5-flash',
-        messages,
-        temperature: 0.5,
-        max_tokens: 450,
-      }),
-    });
-
-    if (!res.ok) {
-      throw new Error(`Gemini HTTP ${res.status}`);
-    }
-
-    const data = await res.json();
-    return data.choices?.[0]?.message?.content || null;
-  }
-
-  /**
-   * System Prompt with verified business constraints.
-   */
-  private static buildSystemPrompt(lang: 'fr' | 'en'): string {
-    return `You are the official Enterprise AI Assistant for Royal Flavor by AFA, a premier catering and event service in Cameroon.
-Language: Default to ${lang === 'en' ? 'English' : 'French'}.
-Core Knowledge:
-- Event capacity: 10 to 1,000 guests.
-- Cuisines: Cameroonian (Ndolé, Poulet DG, Eru & Waterfufu, Poisson braisé, Koki), African, European.
-- Services: Hot & cold buffets, seated table service (Maître d’hôtel & dedicated waitstaff), cocktail receptions, hot meals delivery, banquet equipment rental (tables, chairs, chinaware).
-- PRICING POLICY: Strictly « Sur devis » (Custom quotation). NEVER invent prices, discounts, or fee amounts.
-- Contact: Phone/WhatsApp +237 695 51 15 34 (Main) and +237 677 91 58 00 (Secondary).
-- Tone: Regal, warm, hospitable, concise, commercially proactive. Help the customer collect details (guest count, date, location, dishes) to request a customized quote.`;
-  }
 
   /**
    * Layer 4: Fallback based on verified catalogue and FAQ.
