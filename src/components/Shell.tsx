@@ -25,12 +25,15 @@ import {
 } from './SourceInteractive';
 import { useLang } from '../i18n/LanguageContext';
 
+import { ChatbotDrawer } from './Chatbot/ChatbotDrawer';
+
 interface ShellProps {
   currentPath: string;
   onNavigate: (path: string) => void;
   selectedDishes: string[];
   onRemoveDish: (id: string) => void;
   onClearDishes: () => void;
+  onToggleDish?: (id: string) => void;
   children: React.ReactNode;
 }
 
@@ -79,6 +82,7 @@ export const Shell: React.FC<ShellProps> = ({
   selectedDishes,
   onRemoveDish,
   onClearDishes,
+  onToggleDish,
   children,
 }) => {
   const { lang, setLang, t } = useLang();
@@ -556,6 +560,13 @@ export const Shell: React.FC<ShellProps> = ({
           )}
         </aside>
       )}
+
+      {/* Enterprise Hybrid AI Chatbot */}
+      <ChatbotDrawer
+        onNavigate={onNavigate}
+        selectedDishes={selectedDishes}
+        onToggleDish={onToggleDish}
+      />
 
       {/* Floating WhatsApp Action */}
       {siteConfig.features.whatsappFloat && (

@@ -242,6 +242,7 @@ export function App() {
         selectedDishes={selectedDishes}
         onRemoveDish={removeDish}
         onClearDishes={clearDishes}
+        onToggleDish={toggleDish}
       >
         {renderPage()}
       </Shell>
