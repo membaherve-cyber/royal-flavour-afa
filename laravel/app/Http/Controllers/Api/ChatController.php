@@ -38,6 +38,7 @@ final class ChatController extends Controller
     public function bootstrap(Request $request): JsonResponse
     {
         $language = $this->language($request);
+        $whatsapp = (string) config('chatbot.business.whatsapp');
 
         return response()->json([
             'brand'       => config('chatbot.business.name'),
@@ -48,7 +49,15 @@ final class ChatController extends Controller
                 : 'Bonjour et bienvenue chez Royal Flavor by AFA ! 👋 Comment puis-je vous aider à organiser votre événement ?',
             'suggestions' => $this->suggestions($language),
             'phones'      => config('chatbot.business.phones'),
-            'whatsapp'    => config('chatbot.business.whatsapp'),
+            'whatsapp'    => $whatsapp,
+            // Ready-to-use deep link so the widget can hand the visitor to the
+            // business WhatsApp number with a pre-filled message in one tap.
+            'whatsapp_url' => $this->whatsappUrl(
+                $whatsapp,
+                $language === 'en'
+                    ? 'Hello Royal Flavor by AFA 👋 I would like information about your catering services.'
+                    : 'Bonjour Royal Flavor by AFA 👋 Je souhaite des informations sur vos services de traiteur.'
+            ),
         ]);
     }
 
@@ -261,7 +270,10 @@ final class ChatController extends Controller
 
     /**
      * POST /api/chatbot/conversation/{uuid}/handover
-     * Marks the conversation for staff follow-up and notifies the team.
+     * Marks the conversation for staff follow-up, notifies the team, and
+     * returns a ready-to-use WhatsApp deep link carrying the collected
+     * details — so the client reaches the business number without repeating
+     * anything.
      */
     public function handover(Request $request, string $uuid): JsonResponse
     {
@@ -273,12 +285,14 @@ final class ChatController extends Controller
 
         $conversation->update(['status' => 'handed_over']);
 
-        $summary = $this->buildHandoverSummary($conversation);
+        $summary  = $this->buildHandoverSummary($conversation);
+        $language = $this->language($request);
 
         Log::info('CHATBOT HANDOVER', ['conversation' => $uuid, 'summary' => $summary]);
 
-        // Notify staff via the existing mail infrastructure (no WhatsApp
-        // unless an approved integration is configured).
+        // Notify staff via the existing mail infrastructure. Outbound WhatsApp
+        // messaging stays disabled until an approved integration is configured
+        // (config('chatbot.notifications.whatsapp_enabled')).
         $recipient = config('chatbot.notifications.email');
         if (filled($recipient)) {
             try {
@@ -293,12 +307,57 @@ final class ChatController extends Controller
             }
         }
 
+        // Build the WhatsApp deep link with everything the visitor already
+        // gave us, so they never have to repeat it.
+        $slots = $conversation->slots();
+        $recap = [];
+
+        $recap[] = $language === 'en'
+            ? 'Hello Royal Flavor by AFA 👋 I was chatting with your virtual assistant and would like to speak with a member of your team.'
+            : 'Bonjour Royal Flavor by AFA 👋 Je discutais avec votre assistant virtuel et souhaite parler à un membre de votre équipe.';
+
+        $slotLabels = [
+            'event_type'     => ['Type', 'Type'],
+            'guests'         => ['Invités', 'Guests'],
+            'date'           => ['Date', 'Date'],
+            'city'           => ['Ville', 'City'],
+            'catering_style' => ['Style', 'Style'],
+            'dietary'        => ['Régime', 'Diet'],
+        ];
+
+        foreach ($slotLabels as $slot => [$fr, $en]) {
+            if (! empty($slots[$slot])) {
+                $label = $language === 'en' ? $en : $fr;
+                $recap[] = "• {$label} : {$slots[$slot]}";
+            }
+        }
+
+        $recap[] = "• Réf. : {$uuid}";
+
+        $whatsappUrl = $this->whatsappUrl(
+            (string) config('chatbot.business.whatsapp'),
+            implode("\n", $recap)
+        );
+
         return response()->json([
-            'handed_over' => true,
-            'message'     => $this->language($request) === 'en'
-                ? 'A member of our team will contact you shortly. Your details have been passed on.'
-                : 'Un membre de notre équipe vous contactera rapidement. Vos informations ont été transmises.',
+            'handed_over'  => true,
+            'whatsapp_url' => $whatsappUrl,
+            'whatsapp'     => config('chatbot.business.whatsapp'),
+            'message'      => $language === 'en'
+                ? 'A member of our team will contact you shortly. Your details have been passed on — you can also continue directly on WhatsApp.'
+                : 'Un membre de notre équipe vous contactera rapidement. Vos informations ont été transmises — vous pouvez aussi poursuivre directement sur WhatsApp.',
         ]);
+    }
+
+    /**
+     * Build a wa.me deep link with a URL-encoded pre-filled message.
+     * Uses the business number from config only — never a hardcoded number.
+     */
+    private function whatsappUrl(string $digits, string $message): string
+    {
+        $digits = preg_replace('/\D/', '', $digits);
+
+        return "https://wa.me/{$digits}?text=".urlencode($message);
     }
 
     /**

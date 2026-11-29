@@ -8,6 +8,13 @@
   var root = document.getElementById('rf-chatbot');
   if (!root) return;
 
+  var elsExtra = {
+    wa:      document.getElementById('rfcb-wa'),
+    waLink:  document.getElementById('rfcb-wa-link'),
+    waLabel: document.getElementById('rfcb-wa-label'),
+    handoverWa: document.getElementById('rfcb-handover-wa')
+  };
+
   var els = {
     launcher: document.getElementById('rfcb-launcher'),
     panel:    document.getElementById('rfcb-panel'),
@@ -30,6 +37,9 @@
     lang: root.dataset.lang || 'fr',
     open: false,
     busy: false,
+    whatsapp: (CFG.whatsapp || ""),
+    whatsappUrl: "",
+    whatsappLoaded: false,
     slots: {}
   };
 
@@ -51,6 +61,82 @@
   };
 
   function t(key) { return (TEXT[state.lang] || TEXT.fr)[key]; }
+
+  var WHATSAPP_TEXT = {
+    fr: {
+      cta:     'Continuer sur WhatsApp',
+      handover:'Ouvrir WhatsApp avec mes informations',
+      recap:   'Bonjour Royal Flavor by AFA 👋 Je discutais avec votre assistant virtuel et souhaite parler à un membre de votre équipe.'
+    },
+    en: {
+      cta:     'Continue on WhatsApp',
+      handover:'Open WhatsApp with my details',
+      recap:   'Hello Royal Flavor by AFA 👋 I was chatting with your virtual assistant and would like to speak with a member of your team.'
+    }
+  };
+
+  /** Update the WhatsApp referral link (number + pre-filled message + language). */
+  function setWhatsApp(number, url) {
+    if (!number && !url) return;
+    state.whatsapp = number || state.whatsapp;
+    state.whatsappUrl = url || buildWaUrl(state.whatsapp, WHATSAPP_TEXT[state.lang].recap);
+    if (elsExtra.waLink) {
+      elsExtra.waLink.href = state.whatsappUrl;
+    }
+    if (elsExtra.waLabel) {
+      elsExtra.waLabel.textContent = WHATSAPP_TEXT[state.lang].cta;
+    }
+    if (elsExtra.handoverWa) {
+      elsExtra.handoverWa.textContent = WHATSAPP_TEXT[state.lang].handover + ' →';
+    }
+  }
+
+  function buildWaUrl(digits, message) {
+    if (!digits) return '#';
+    var clean = String(digits).replace(/\D/g, '');
+    return 'https://wa.me/' + clean + '?text=' + encodeURIComponent(message);
+  }
+
+  /** Turn bare phone numbers inside assistant messages into tappable links. */
+  function linkifyPhoneNumbers(container) {
+    var waNumber = state.whatsapp || (CFG.whatsapp || '');
+    var waDigits = String(waNumber).replace(/\D/g, '');
+
+    // +237 695 51 15 34 / +237 677 91 58 00 style patterns
+    var phoneRe = /(\+?237[\s.-]?)?([67]\d{2})[\s.-]?(\d{2})[\s.-]?(\d{2})[\s.-]?(\d{2})/g;
+
+    function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 3) {
+          if (phoneRe.test(child.nodeValue)) {
+            phoneRe.lastIndex = 0;
+            var frag = document.createDocumentFragment();
+            var last = 0, m;
+            while ((m = phoneRe.exec(child.nodeValue)) !== null) {
+              if (m.index > last) {
+                frag.appendChild(document.createTextNode(child.nodeValue.slice(last, m.index)));
+              }
+              var a = document.createElement('a');
+              a.href = buildWaUrl(waDigits || '237' + (m[2] + m[3] + m[4] + m[5]).replace(/^237/, ''), '');
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.textContent = m[0];
+              frag.appendChild(a);
+              last = m.index + m[0].length;
+            }
+            if (last < child.nodeValue.length) {
+              frag.appendChild(document.createTextNode(child.nodeValue.slice(last)));
+            }
+            node.replaceChild(frag, child);
+          }
+        } else if (child.nodeType === 1 && !/^(A|SCRIPT|STYLE)$/.test(child.tagName)) {
+          walk(child);
+        }
+      });
+    }
+
+    walk(container);
+  }
 
   function escapeHtml(text) {
     var d = document.createElement('div');
@@ -121,6 +207,24 @@
     if (els.badge) els.badge.hidden = true;
     els.input.focus();
     if (!els.messages.childElementCount) addMessage('assistant', t('greeting'));
+    loadWhatsAppNumber();
+  }
+
+  /** Fetch the business WhatsApp number + deep link from the server. */
+  function loadWhatsAppNumber() {
+    if (state.whatsappLoaded) return;
+    state.whatsappLoaded = true;
+
+    fetch(CFG.routes.bootstrap + '?lang=' + state.lang, {
+      headers: { 'Accept': 'application/json' }, credentials: 'same-origin'
+    }).then(function (r) { return r.json(); })
+      .then(function (d) {
+        setWhatsApp(d.whatsapp, d.whatsapp_url);
+      })
+      .catch(function () {
+        // Fall back to the number embedded in the page configuration
+        setWhatsApp(CFG.whatsapp, null);
+      });
   }
 
   function closePanel() {
@@ -167,7 +271,9 @@
         hideTyping();
         persistUuid(data.uuid);
         state.slots = data.slots || {};
-        addMessage('assistant', data.reply || '');
+        var bubble = addMessage('assistant', data.reply || '');
+        // Make any phone number the assistant mentions directly tappable
+        linkifyPhoneNumbers(bubble);
         if (data.requires_human) els.handover.hidden = false;
         if (els.feedback) els.feedback.hidden = false;
         if (els.badge) els.badge.hidden = true;
@@ -220,6 +326,7 @@
     els.messages.innerHTML = '';
     addMessage('assistant', t('greeting'));
     loadSuggestions();
+    setWhatsApp(state.whatsapp, null);
   }
 
   // ---- Events -----------------------------------------------------------
@@ -240,7 +347,18 @@
     els.handoverBtn.addEventListener('click', function () {
       if (!state.uuid) return;
       call(CFG.routes.message.replace(/\/message$/, '/conversation/' + state.uuid + '/handover'), {})
-        .then(function (d) { addMessage('assistant', d.message || t('handover')); })
+        .then(function (d) {
+          addMessage('assistant', d.message || t('handover'));
+          // Give the client a one-tap WhatsApp link with the collected
+          // details already pre-filled in the message.
+          if (d.whatsapp_url && elsExtra.handoverWa) {
+            elsExtra.handoverWa.href = d.whatsapp_url;
+            elsExtra.handoverWa.hidden = false;
+          } else if (elsExtra.handoverWa) {
+            elsExtra.handoverWa.href = buildWaUrl(state.whatsapp, WHATSAPP_TEXT[state.lang].recap);
+            elsExtra.handoverWa.hidden = false;
+          }
+        })
         .catch(function () { addMessage('assistant', t('error'), true); });
     });
   }

@@ -69,3 +69,15 @@
 .rfcb-feedback button{background:transparent;border:0;cursor:pointer;font-size:.8rem;padding:.1rem}
 
 @media(prefers-reduced-motion:reduce){.rfcb-typing span{animation:none}}
+
+/* WhatsApp referral inside the chatbot widget */
+.rfcb-wa{padding:.5rem 1rem;background:#fcf9f4;border-top:1px solid #e6dbc7}
+.rfcb-wa-link{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;
+  padding:.55rem .75rem;border-radius:.5rem;background:#25D366;color:#fff;
+  font-size:.75rem;font-weight:600;text-decoration:none;transition:filter .2s}
+.rfcb-wa-link:hover{filter:brightness(1.06)}
+.rfcb-wa-icon{width:1rem;height:1rem;flex-shrink:0}
+
+.rfcb-handover-wa{display:block;text-align:center;margin-top:.45rem;font-size:.7rem;
+  color:#0f7a6c;font-weight:600;text-decoration:none}
+.rfcb-handover-wa:hover{text-decoration:underline}

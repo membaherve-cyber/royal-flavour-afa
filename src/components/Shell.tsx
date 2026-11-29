@@ -25,15 +25,12 @@ import {
 } from './SourceInteractive';
 import { useLang } from '../i18n/LanguageContext';
 
-import { ChatbotDrawer } from './Chatbot/ChatbotDrawer';
-
 interface ShellProps {
   currentPath: string;
   onNavigate: (path: string) => void;
   selectedDishes: string[];
   onRemoveDish: (id: string) => void;
   onClearDishes: () => void;
-  onToggleDish?: (id: string) => void;
   children: React.ReactNode;
 }
 
@@ -82,7 +79,6 @@ export const Shell: React.FC<ShellProps> = ({
   selectedDishes,
   onRemoveDish,
   onClearDishes,
-  onToggleDish,
   children,
 }) => {
   const { lang, setLang, t } = useLang();
@@ -561,27 +557,12 @@ export const Shell: React.FC<ShellProps> = ({
         </aside>
       )}
 
-      {/* Enterprise Hybrid AI Chatbot */}
-      <ChatbotDrawer
-        onNavigate={onNavigate}
-        selectedDishes={selectedDishes}
-        onToggleDish={onToggleDish}
-      />
-
-      {/* Floating WhatsApp Action */}
-      {siteConfig.features.whatsappFloat && (
-        <a
-          href={buildWhatsAppUrl(WHATSAPP_MESSAGES.general)}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => trackEvent('whatsapp_click', { location: 'floating_button' })}
-          aria-label={t('Discuter sur WhatsApp', 'Chat on WhatsApp')}
-          title={t('Discuter sur WhatsApp', 'Chat on WhatsApp')}
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 size-12 sm:size-14 rounded-full bg-brand text-gold shadow-[0_8px_24px_rgba(9,7,6,0.55)] flex items-center justify-center hover:scale-105 hover:bg-crimson transition-all border-2 border-gold"
-        >
-          <MessageCircle className="size-5 sm:size-6" />
-        </a>
-      )}
+      {/* NOTE: the former floating WhatsApp bubble was removed here so the
+          Enterprise Hybrid AI Chatbot is the single assistant launcher in the
+          bottom-right corner. WhatsApp referral is now handled by the chatbot
+          widget itself (see laravel/resources/views/chatbot/widget.blade.php),
+          and WhatsApp remains reachable from the footer, the contact page and
+          every dish / formule card. */}
 
       {/* Footer */}
       <footer className="relative border-t-2 border-gold bg-brand bg-[radial-gradient(35%_128px_at_50%_0%,rgba(200,160,47,0.16),transparent)] pt-12 pb-24 text-text-light sm:py-12 lg:py-16">
