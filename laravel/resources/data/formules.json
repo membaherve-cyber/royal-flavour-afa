@@ -1,0 +1,93 @@
+{
+  "formules": [
+    {
+      "id": "buffet-royal",
+      "name": { "fr": "Formule Buffet Royal" },
+      "tagline": { "fr": "Un buffet généreux, dressé avec soin." },
+      "includes": [
+        { "fr": "Sélection de plats chauds et froids" },
+        { "fr": "Mise en place du buffet" },
+        { "fr": "Équipe de service selon la prestation" }
+      ],
+      "idealFor": [
+        { "fr": "Mariages" },
+        { "fr": "Anniversaires" },
+        { "fr": "Grandes réceptions" }
+      ],
+      "image": "assets/img/formules/buffet-royal.webp",
+      "placeholder": true,
+      "validated": false
+    },
+    {
+      "id": "service-table",
+      "name": { "fr": "Formule Service à Table" },
+      "tagline": { "fr": "L'élégance d'un repas servi à l'assiette." },
+      "includes": [
+        { "fr": "Menu en plusieurs services" },
+        { "fr": "Équipe de salle" },
+        { "fr": "Présentation soignée" }
+      ],
+      "idealFor": [
+        { "fr": "Galas" },
+        { "fr": "Mariages" },
+        { "fr": "Réceptions officielles" }
+      ],
+      "image": "assets/img/formules/service-table.webp",
+      "placeholder": true,
+      "validated": false
+    },
+    {
+      "id": "cocktail",
+      "name": { "fr": "Formule Cocktail & Apéritif" },
+      "tagline": { "fr": "Des bouchées raffinées pour accueillir vos invités." },
+      "includes": [
+        { "fr": "Mises en bouche salées et sucrées" },
+        { "fr": "Boissons selon devis" },
+        { "fr": "Service sur place" }
+      ],
+      "idealFor": [
+        { "fr": "Lancements" },
+        { "fr": "Cocktails d'entreprise" },
+        { "fr": "Vins d'honneur" }
+      ],
+      "image": "assets/img/formules/cocktail.webp",
+      "placeholder": true,
+      "validated": false
+    },
+    {
+      "id": "entreprise-livraison",
+      "name": { "fr": "Formule Entreprise & Livraison" },
+      "tagline": { "fr": "Des repas livrés, prêts à partager." },
+      "includes": [
+        { "fr": "Repas ou plateaux" },
+        { "fr": "Livraison à l'adresse convenue" },
+        { "fr": "Organisation selon vos horaires" }
+      ],
+      "idealFor": [
+        { "fr": "Séminaires" },
+        { "fr": "Réunions" },
+        { "fr": "Repas d'équipe" }
+      ],
+      "image": "assets/img/formules/entreprise-livraison.webp",
+      "placeholder": true,
+      "validated": false
+    },
+    {
+      "id": "cle-en-main",
+      "name": { "fr": "Formule Clé en Main" },
+      "tagline": { "fr": "Un seul interlocuteur, une réception sans souci." },
+      "includes": [
+        { "fr": "Traiteur" },
+        { "fr": "Service sur place" },
+        { "fr": "Location de matériel" },
+        { "fr": "Coordination avec vous" }
+      ],
+      "idealFor": [
+        { "fr": "Événements de toute taille" }
+      ],
+      "image": "assets/img/formules/cle-en-main.webp",
+      "placeholder": true,
+      "validated": false
+    }
+  ]
+}

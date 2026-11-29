@@ -1,0 +1,39 @@
+{
+  "addons": [
+    {
+      "id": "degustation",
+      "name": { "fr": "Dégustation de menu" },
+      "description": { "fr": "Goûtez une sélection de plats avant de valider votre menu." },
+      "offered": false,
+      "image": "assets/img/addons/degustation.webp"
+    },
+    {
+      "id": "cocktail-accueil",
+      "name": { "fr": "Cocktail d'accueil" },
+      "description": { "fr": "Un moment convivial pour recevoir vos invités dès leur arrivée." },
+      "offered": false,
+      "image": "assets/img/addons/cocktail-accueil.webp"
+    },
+    {
+      "id": "gateaux-douceurs",
+      "name": { "fr": "Gâteaux & douceurs" },
+      "description": { "fr": "Des pièces sucrées pour conclure votre réception en beauté." },
+      "offered": false,
+      "image": "assets/img/addons/gateaux-douceurs.webp"
+    },
+    {
+      "id": "decoration-table",
+      "name": { "fr": "Décoration de table" },
+      "description": { "fr": "Une mise en place soignée, en harmonie avec votre événement." },
+      "offered": false,
+      "image": "assets/img/addons/decoration-table.webp"
+    },
+    {
+      "id": "service-boissons",
+      "name": { "fr": "Service de boissons" },
+      "description": { "fr": "Des boissons fraîches et un service adaptés à votre réception." },
+      "offered": false,
+      "image": "assets/img/addons/service-boissons.webp"
+    }
+  ]
+}
