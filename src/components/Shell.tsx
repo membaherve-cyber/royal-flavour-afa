@@ -24,6 +24,7 @@ import {
   AnimatedContainer,
 } from './SourceInteractive';
 import { useLang } from '../i18n/LanguageContext';
+import { ChatbotDrawer } from './Chatbot/ChatbotDrawer';
 
 interface ShellProps {
   currentPath: string;
@@ -31,6 +32,7 @@ interface ShellProps {
   selectedDishes: string[];
   onRemoveDish: (id: string) => void;
   onClearDishes: () => void;
+  onToggleDish?: (id: string) => void;
   children: React.ReactNode;
 }
 
@@ -79,6 +81,7 @@ export const Shell: React.FC<ShellProps> = ({
   selectedDishes,
   onRemoveDish,
   onClearDishes,
+  onToggleDish,
   children,
 }) => {
   const { lang, setLang, t } = useLang();
@@ -557,12 +560,12 @@ export const Shell: React.FC<ShellProps> = ({
         </aside>
       )}
 
-      {/* NOTE: the former floating WhatsApp bubble was removed here so the
-          Enterprise Hybrid AI Chatbot is the single assistant launcher in the
-          bottom-right corner. WhatsApp referral is now handled by the chatbot
-          widget itself (see laravel/resources/views/chatbot/widget.blade.php),
-          and WhatsApp remains reachable from the footer, the contact page and
-          every dish / formule card. */}
+      {/* Enterprise Hybrid AI Chatbot (Single Unified Virtual Assistant) */}
+      <ChatbotDrawer
+        onNavigate={onNavigate}
+        selectedDishes={selectedDishes}
+        onToggleDish={onToggleDish}
+      />
 
       {/* Footer */}
       <footer className="relative border-t-2 border-gold bg-brand bg-[radial-gradient(35%_128px_at_50%_0%,rgba(200,160,47,0.16),transparent)] pt-12 pb-24 text-text-light sm:py-12 lg:py-16">
