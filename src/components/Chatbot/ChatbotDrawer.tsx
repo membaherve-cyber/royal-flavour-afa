@@ -568,9 +568,6 @@ export const ChatbotDrawer: React.FC<ChatbotDrawerProps> = ({
                 <Send className="size-4" />
               </button>
             </form>
-            <p className="mt-1.5 text-center text-[10px] text-text-light/50">
-              Royal Flavor by AFA • Tarifs sur devis • 10 à 1 000 invités
-            </p>
           </div>
         </div>
       )}
