@@ -15,7 +15,6 @@ import royalFlavorsLogo from '../assets/royal-flavors-logo.png';
 import chargeeAfahMain from '../assets/chargee-afah-main.jpg';
 import chargeeAfahDetail from '../assets/chargee-afah-detail.jpg';
 import chefHeroPoster from '../assets/chef-hero-poster.jpg';
-import chefHeroSmile from '../assets/chef-hero-smile.jpg';
 import { useLang } from '../i18n/LanguageContext';
 
 export const SOURCE_BASE = 'https://tout-est-grace.com';
@@ -368,19 +367,11 @@ export const ParallaxImage: React.FC<{
 };
 
 /* ============================================================================
-   6. HERO SECTION (Auto-Playing White-Cap Video Hero — Plays Once, Stops on Smile)
-   - PLAYS AUTOMATICALLY the moment the video is loaded, so the hero is
-     genuinely animated on first paint (muted + playsInline = allowed everywhere)
-   - Plays exactly ONCE — never loops over and over
-   - Stops itself on Chef Afah's smiling frame
-   - Never locks scroll and never shows an "Ignorer l'intro" blocker
-   - Scrolling simply continues down the page at any time
+   6. HERO SECTION (Unblocked, Dark-Proof 100% Responsive Full-Bleed Video Hero)
+   Features Royal Flavors by Afah's founder in the catering kitchen
    ============================================================================ */
-const SMILE_STOP_SEC = 9.79;
-
 export const ScrollHero: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const playAttemptedRef = useRef(false);
   const [videoVisible, setVideoVisible] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
 
@@ -388,110 +379,52 @@ export const ScrollHero: React.FC = () => {
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const attemptPlay = useCallback(() => {
-    if (isReduced || playAttemptedRef.current) return;
+  const tryPlay = useCallback(() => {
     const video = videoRef.current;
-    if (!video) return;
-    playAttemptedRef.current = true;
-
+    if (!video || isReduced) return;
     video.defaultMuted = true;
     video.muted = true;
-    const promise = video.play();
-    if (promise && typeof promise.catch === 'function') {
-      promise.catch(() => {
-        // A browser refused autoplay: allow a retry on the very next user
-        // gesture (scroll / click / touch) so the hero still animates.
-        playAttemptedRef.current = false;
-        const retry = () => {
-          playAttemptedRef.current = true;
-          window.removeEventListener('scroll', retry);
-          window.removeEventListener('pointerdown', retry);
-          window.removeEventListener('touchstart', retry);
-          const p2 = video.play();
-          if (p2 && typeof p2.catch === 'function') p2.catch(() => undefined);
-        };
-        window.addEventListener('scroll', retry, { passive: true, once: true });
-        window.addEventListener('pointerdown', retry, { once: true });
-        window.addEventListener('touchstart', retry, { once: true });
+
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Poster <img> stays visible cleanly if autoplay is restricted
       });
     }
   }, [isReduced]);
 
-  // Play as soon as the first frame is actually decodable & paintable
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || isReduced) return;
-
-    const onCanPlay = () => {
-      setVideoVisible(true);
-      attemptPlay();
-    };
-    const onPlaying = () => setVideoVisible(true);
-
-    video.addEventListener('canplay', onCanPlay);
-    video.addEventListener('playing', onPlaying);
-    // Also try immediately in case the media is already buffered
-    if (video.readyState >= 3) {
-      setVideoVisible(true);
-      attemptPlay();
-    }
-
-    return () => {
-      video.removeEventListener('canplay', onCanPlay);
-      video.removeEventListener('playing', onPlaying);
-    };
-  }, [isReduced, attemptPlay]);
-
-  // Pause for good on the smiling frame — the clip never loops
-  useEffect(() => {
+  const confirmVideoFrame = useCallback(() => {
     const video = videoRef.current;
     if (!video) return;
-    const onTimeUpdate = () => {
-      if (video.currentTime >= SMILE_STOP_SEC - 0.03) {
-        video.pause();
-      }
-    };
-    video.addEventListener('timeupdate', onTimeUpdate);
-    return () => video.removeEventListener('timeupdate', onTimeUpdate);
-  }, [videoVisible]);
+    if (
+      video.readyState >= 2 &&
+      video.videoWidth > 0 &&
+      video.videoHeight > 0 &&
+      video.currentTime > 0.05 &&
+      !video.paused
+    ) {
+      setVideoVisible(true);
+    }
+  }, []);
 
-  // Safety net: if autoplay is refused outright, retry on first interaction
   useEffect(() => {
-    if (isReduced) return;
-    const onFirstGesture = () => attemptPlay();
-    window.addEventListener('scroll', onFirstGesture, { passive: true, once: true });
-    window.addEventListener('pointerdown', onFirstGesture, { once: true });
-    window.addEventListener('touchstart', onFirstGesture, { once: true });
-    return () => {
-      window.removeEventListener('scroll', onFirstGesture);
-      window.removeEventListener('pointerdown', onFirstGesture);
-      window.removeEventListener('touchstart', onFirstGesture);
-    };
-  }, [isReduced, attemptPlay]);
-
-  // The smiling still only fades in as a safety net when the video can't play
-  const smileStillOpacity = videoFailed ? 1 : 0;
+    if (!isReduced) {
+      tryPlay();
+    }
+  }, [isReduced, tryPlay]);
 
   return (
     <section
       id="hero"
       aria-label="Royal Flavors by Afah — Chef Afah cinematic introduction"
-      className="relative h-[62svh] min-h-[380px] max-h-[960px] w-full bg-background sm:h-[78svh] md:h-[85svh] lg:h-[92svh] xl:h-screen"
+      className="relative h-[62svh] min-h-[380px] max-h-[960px] w-full overflow-hidden bg-background sm:h-[78svh] md:h-[85svh] lg:h-[92svh] xl:h-screen"
     >
       <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-background">
-        {/* Inlined white-cap hero still guarantees an instant, never-dark hero */}
+        {/* Bundled inlined Chef Afah hero still — renders instantaneously with zero network or dark flash */}
         <img
           src={chefHeroPoster}
           alt="Chef Afah — Royal Flavors by Afah"
           className="absolute inset-0 h-full w-full object-cover object-[50%_20%] md:object-center select-none"
-        />
-        {/* Safety-net smiling still (only shown if the video cannot load at all) */}
-        <img
-          src={chefHeroSmile}
-          alt=""
-          aria-hidden="true"
-          style={{ opacity: smileStillOpacity }}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_20%] md:object-center select-none"
         />
 
         {!isReduced && !videoFailed && (
@@ -499,12 +432,15 @@ export const ScrollHero: React.FC = () => {
             ref={videoRef}
             poster={chefHeroPoster}
             muted
+            loop
             playsInline
             preload="auto"
             disablePictureInPicture
             controls={false}
             autoPlay
-            loop={false}
+            onCanPlay={tryPlay}
+            onPlaying={confirmVideoFrame}
+            onTimeUpdate={confirmVideoFrame}
             onError={() => {
               setVideoVisible(false);
               setVideoFailed(true);
@@ -517,8 +453,16 @@ export const ScrollHero: React.FC = () => {
             <source src="./videos/chef-hero.mp4" type="video/mp4" />
             <source src="./videos/chef-hero.webm" type="video/webm" />
             <source
+              src="https://royal-flavour-afa.vercel.app/videos/chef-hero.mp4"
+              type="video/mp4"
+            />
+            <source
               src="https://cdn.jsdelivr.net/gh/membaherve-cyber/royal-flavour-afa@main/public/videos/chef-hero.mp4"
               type="video/mp4"
+              onError={() => {
+                setVideoVisible(false);
+                setVideoFailed(true);
+              }}
             />
           </video>
         )}
