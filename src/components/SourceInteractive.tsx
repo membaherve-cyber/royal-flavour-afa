@@ -367,102 +367,207 @@ export const ParallaxImage: React.FC<{
 };
 
 /* ============================================================================
-   6. HERO SECTION (Unblocked, Dark-Proof 100% Responsive Full-Bleed Video Hero)
-   Features Royal Flavors by Afah's founder in the catering kitchen
+   6. HERO SECTION (Auto-Playing White-Cap Video Hero — Plays Once, Stops on Smile)
+   - PLAYS AUTOMATICALLY the moment the video is loaded, so the hero is
+     genuinely animated on first paint (muted + playsInline = allowed everywhere)
+   - Plays exactly ONCE — never loops over and over
+   - Stops itself on Chef Afah's smiling frame
+   - Never locks scroll and never shows an "Ignorer l'intro" blocker
+   - Scrolling simply continues down the page at any time
    ============================================================================ */
+const SMILE_STOP_SEC = 9.79;
+
 export const ScrollHero: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoVisible, setVideoVisible] = useState(false);
-  const [videoFailed, setVideoFailed] = useState(false);
 
   const isReduced =
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const tryPlay = useCallback(() => {
+  /**
+   * Idempotent play attempt. Sets muted via the DOM (React's `muted` prop
+   * does NOT render a muted attribute, so browsers would block autoplay)
+   * and retries on the next user gesture if the browser refuses.
+   */
+  const attemptPlay = useCallback(() => {
     const video = videoRef.current;
     if (!video || isReduced) return;
+
+    // If it is already playing, nothing to do.
+    if (!video.paused) {
+      setVideoVisible(true);
+      return;
+    }
+
     video.defaultMuted = true;
     video.muted = true;
 
-    const playPromise = video.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
-        // Poster <img> stays visible cleanly if autoplay is restricted
+    const promise = video.play();
+    if (promise && typeof promise.catch === 'function') {
+      promise.catch(() => {
+        // A browser refused autoplay: allow a retry on the very next user
+        // gesture (scroll / click / touch) so the hero still animates.
+        const retry = () => {
+          video.muted = true;
+          const p2 = video.play();
+          if (p2 && typeof p2.catch === 'function') p2.catch(() => undefined);
+        };
+        window.addEventListener('scroll', retry, { passive: true, once: true });
+        window.addEventListener('pointerdown', retry, { once: true });
+        window.addEventListener('touchstart', retry, { once: true });
       });
     }
   }, [isReduced]);
+  // Play as soon as the first frame is decodable & paintable. Polls briefly
+  // instead of relying only on 'canplay': a cached video can reach
+  // readyState >= 3 BEFORE this effect attaches its listener, in which case
+  // 'canplay' never fires and autoplay was silently skipped.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || isReduced) return;
 
-  const confirmVideoFrame = useCallback(() => {
+    const evaluate = () => {
+      // HAVE_FUTURE_DATA (3) / HAVE_ENOUGH_DATA (4) => frames can be shown
+      if (video.readyState >= 3 && video.videoWidth > 0) {
+        setVideoVisible(true);
+        attemptPlay();
+        return true;
+      }
+      return false;
+    };
+
+    let polls = 0;
+    const timer = window.setInterval(() => {
+      polls += 1;
+      // After 12 s with no decodable frame, the media is unusable (404, codec
+      // missing, blocked network). Fade the poster back in so the hero is
+      // never a dark rectangle, and stop polling.
+      if (polls > 120) {
+        setVideoVisible(false);
+        window.clearInterval(timer);
+        return;
+      }
+      if (evaluate()) window.clearInterval(timer);
+    }, 100);
+
+    const onCanPlay = () => evaluate();
+    const onPlaying = () => setVideoVisible(true);
+
+    video.addEventListener('canplay', onCanPlay);
+    video.addEventListener('playing', onPlaying);
+    evaluate();
+
+    return () => {
+      window.clearInterval(timer);
+      video.removeEventListener('canplay', onCanPlay);
+      video.removeEventListener('playing', onPlaying);
+    };
+  }, [isReduced, attemptPlay]);
+
+  // Pause for good on the smiling frame — the clip never loops
+  useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    if (
-      video.readyState >= 2 &&
-      video.videoWidth > 0 &&
-      video.videoHeight > 0 &&
-      video.currentTime > 0.05 &&
-      !video.paused
-    ) {
-      setVideoVisible(true);
-    }
-  }, []);
+    const onTimeUpdate = () => {
+      if (video.currentTime >= SMILE_STOP_SEC - 0.03) {
+        video.pause();
+      }
+    };
+    video.addEventListener('timeupdate', onTimeUpdate);
+    return () => video.removeEventListener('timeupdate', onTimeUpdate);
+  }, [videoVisible]);
 
+  // Safety net: if autoplay is refused outright, retry on first interaction
   useEffect(() => {
-    if (!isReduced) {
-      tryPlay();
-    }
-  }, [isReduced, tryPlay]);
+    if (isReduced) return;
+    const onFirstGesture = () => attemptPlay();
+    window.addEventListener('scroll', onFirstGesture, { passive: true, once: true });
+    window.addEventListener('pointerdown', onFirstGesture, { once: true });
+    window.addEventListener('touchstart', onFirstGesture, { once: true });
+    return () => {
+      window.removeEventListener('scroll', onFirstGesture);
+      window.removeEventListener('pointerdown', onFirstGesture);
+      window.removeEventListener('touchstart', onFirstGesture);
+    };
+  }, [isReduced, attemptPlay]);
+
+  // Pause for good on the smiling frame — the clip never loops
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const onTimeUpdate = () => {
+      if (video.currentTime >= SMILE_STOP_SEC - 0.03) {
+        video.pause();
+      }
+    };
+    video.addEventListener('timeupdate', onTimeUpdate);
+    return () => video.removeEventListener('timeupdate', onTimeUpdate);
+  }, [videoVisible]);
+
+  // Safety net: if autoplay is refused outright, retry on first interaction
+  useEffect(() => {
+    if (isReduced) return;
+    const onFirstGesture = () => attemptPlay();
+    window.addEventListener('scroll', onFirstGesture, { passive: true, once: true });
+    window.addEventListener('pointerdown', onFirstGesture, { once: true });
+    window.addEventListener('touchstart', onFirstGesture, { once: true });
+    return () => {
+      window.removeEventListener('scroll', onFirstGesture);
+      window.removeEventListener('pointerdown', onFirstGesture);
+      window.removeEventListener('touchstart', onFirstGesture);
+    };
+  }, [isReduced, attemptPlay]);
 
   return (
     <section
       id="hero"
       aria-label="Royal Flavors by Afah — Chef Afah cinematic introduction"
-      className="relative h-[62svh] min-h-[380px] max-h-[960px] w-full overflow-hidden bg-background sm:h-[78svh] md:h-[85svh] lg:h-[92svh] xl:h-screen"
+      className="relative h-[62svh] min-h-[380px] max-h-[960px] w-full bg-background sm:h-[78svh] md:h-[85svh] lg:h-[92svh] xl:h-screen"
     >
       <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-background">
-        {/* Bundled inlined Chef Afah hero still — renders instantaneously with zero network or dark flash */}
+        {/* Inlined white-cap hero still guarantees an instant, never-dark hero */}
         <img
           src={chefHeroPoster}
           alt="Chef Afah — Royal Flavors by Afah"
           className="absolute inset-0 h-full w-full object-cover object-[50%_20%] md:object-center select-none"
         />
-
-        {!isReduced && !videoFailed && (
+        {!isReduced && (
           <video
-            ref={videoRef}
+            ref={(node) => {
+              videoRef.current = node;
+              // React does NOT render the muted attribute, and browsers refuse
+              // autoplay for unmuted media — so set it on the DOM node directly.
+              if (node) {
+                node.defaultMuted = true;
+                node.muted = true;
+              }
+            }}
             poster={chefHeroPoster}
-            muted
-            loop
             playsInline
             preload="auto"
             disablePictureInPicture
             controls={false}
             autoPlay
-            onCanPlay={tryPlay}
-            onPlaying={confirmVideoFrame}
-            onTimeUpdate={confirmVideoFrame}
-            onError={() => {
-              setVideoVisible(false);
-              setVideoFailed(true);
-            }}
+            loop={false}
             className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_20%] md:object-center select-none transition-opacity duration-300 ${
               videoVisible ? 'opacity-100' : 'opacity-0'
             }`}
             aria-label="Chef Afah lowers her gaze over the tray, then lifts her eyes and smiles at the visitor as the camera zooms in"
           >
-            <source src="./videos/chef-hero.mp4" type="video/mp4" />
-            <source src="./videos/chef-hero.webm" type="video/webm" />
             <source
-              src="https://royal-flavour-afa.vercel.app/videos/chef-hero.mp4"
+              src="./videos/chef-hero.mp4"
               type="video/mp4"
+              onError={() => setVideoVisible(false)}
+            />
+            <source
+              src="./videos/chef-hero.webm"
+              type="video/webm"
+              onError={() => setVideoVisible(false)}
             />
             <source
               src="https://cdn.jsdelivr.net/gh/membaherve-cyber/royal-flavour-afa@main/public/videos/chef-hero.mp4"
               type="video/mp4"
-              onError={() => {
-                setVideoVisible(false);
-                setVideoFailed(true);
-              }}
             />
           </video>
         )}
