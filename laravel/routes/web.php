@@ -64,4 +64,43 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin,staff'])
     Route::post('/leads/{lead}/followup', [LeadController::class, 'addFollowUp'])->name('leads.followup');
 });
 
+
+/*
+|--------------------------------------------------------------------------
+| BACKOFFICE — Business Management & Accounting (sections 3-20)
+|--------------------------------------------------------------------------
+*/
+
+Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () {
+    Route::get('/dashboard', [\App\Http\Controllers\Backoffice\BackofficeController::class, 'dashboard'])->name('dashboard');
+    Route::get('/my-business', [\App\Http\Controllers\Backoffice\BackofficeController::class, 'myBusiness'])
+        ->middleware('role:owner,general_manager,admin')->name('my-business');
+
+    // Customers
+    Route::get('/customers', [\App\Http\Controllers\Backoffice\CustomerController::class, 'index'])->name('customers');
+    Route::get('/customers/create', [\App\Http\Controllers\Backoffice\CustomerController::class, 'create'])->name('customers.create');
+    Route::post('/customers', [\App\Http\Controllers\Backoffice\CustomerController::class, 'store'])->name('customers.store');
+    Route::get('/customers/{customer}', [\App\Http\Controllers\Backoffice\CustomerController::class, 'show'])->name('customers.show');
+    Route::get('/customers/{customer}/edit', [\App\Http\Controllers\Backoffice\CustomerController::class, 'edit'])->name('customers.edit');
+    Route::put('/customers/{customer}', [\App\Http\Controllers\Backoffice\CustomerController::class, 'update'])->name('customers.update');
+    Route::post('/customers/json', [\App\Http\Controllers\Backoffice\CustomerController::class, 'storeJson'])->name('customers.json');
+
+    // Projects
+    Route::get('/projects', [\App\Http\Controllers\Backoffice\ProjectController::class, 'index'])->name('projects');
+    Route::get('/projects/create', [\App\Http\Controllers\Backoffice\ProjectController::class, 'create'])->name('projects.create');
+    Route::post('/projects', [\App\Http\Controllers\Backoffice\ProjectController::class, 'store'])->name('projects.store');
+    Route::get('/projects/{project}/edit', [\App\Http\Controllers\Backoffice\ProjectController::class, 'edit'])->name('projects.edit');
+    Route::put('/projects/{project}', [\App\Http\Controllers\Backoffice\ProjectController::class, 'update'])->name('projects.update');
+    Route::get('/projects/{project}/statement', [\App\Http\Controllers\Backoffice\ProjectController::class, 'statement'])->name('projects.statement');
+    Route::post('/projects/{project}/payment', [\App\Http\Controllers\Backoffice\ProjectController::class, 'recordPayment'])->name('projects.payment');
+    Route::post('/projects/{project}/labour', [\App\Http\Controllers\Backoffice\ProjectController::class, 'addLabour'])->name('projects.labour');
+    Route::post('/projects/{project}/finalise', [\App\Http\Controllers\Backoffice\ProjectController::class, 'finalise'])->name('projects.finalise');
+    Route::get('/projects/{project}', [\App\Http\Controllers\Backoffice\ProjectController::class, 'show'])->name('projects.show');
+
+    // Expenses
+    Route::get('/expenses', [\App\Http\Controllers\Backoffice\ExpenseController::class, 'index'])->name('expenses');
+    Route::get('/expenses/create', [\App\Http\Controllers\Backoffice\ExpenseController::class, 'create'])->name('expenses.create');
+    Route::post('/expenses', [\App\Http\Controllers\Backoffice\ExpenseController::class, 'store'])->name('expenses.store');
+});
+
 require __DIR__.'/auth.php';

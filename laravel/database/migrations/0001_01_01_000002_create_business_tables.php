@@ -75,6 +75,10 @@ return new class extends Migration
         Schema::create('invoices', function (Blueprint $table) {
             $table->id();
             $table->foreignId('quotation_id')->nullable()->constrained()->nullOnDelete();
+            $table->foreignId('booking_id')->nullable()->constrained()->nullOnDelete();
+            $table->enum('invoice_type', ['proforma', 'deposit', 'final', 'additional', 'credit_note'])->default('final');
+            $table->date('due_on')->nullable();
+            $table->json('line_items')->nullable();
             $table->string('reference', 32)->unique();
             $table->string('currency', 8)->default('XAF');
             $table->unsignedBigInteger('amount')->default(0);

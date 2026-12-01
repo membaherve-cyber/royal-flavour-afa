@@ -820,19 +820,6 @@ export const Shell: React.FC<ShellProps> = ({
                     {t('Conditions de réservation', 'Booking Terms')}
                   </a>
                 </li>
-                <li>
-                  <a
-                    href="/admin"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('/admin');
-                    }}
-                    className="inline-flex items-center gap-1.5 transition-colors duration-300 text-gold hover:text-white font-semibold"
-                  >
-                    <span>🔐</span>
-                    <span>{t('Backoffice & Gestion', 'Backoffice & Management')}</span>
-                  </a>
-                </li>
               </ul>
             </AnimatedContainer>
           </div>
