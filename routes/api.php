@@ -3,14 +3,7 @@
 use App\Http\Controllers\Api\ChatController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Hybrid AI Chatbot API (AI Gateway is the ONLY path to Groq / Gemini)
-|--------------------------------------------------------------------------
-| The frontend never talks to external AI providers directly.
-*/
-
-Route::prefix('api/chatbot')->middleware(['chatbot.origin', 'throttle:chatbot'])->group(function () {
+Route::prefix('chatbot')->middleware(['chatbot.origin', 'throttle:chatbot'])->group(function () {
     Route::post('/message', [ChatController::class, 'message'])->name('chatbot.message');
     Route::get('/bootstrap', [ChatController::class, 'bootstrap'])->name('chatbot.bootstrap');
     Route::get('/suggestions', [ChatController::class, 'suggestions'])->name('chatbot.suggestions');
