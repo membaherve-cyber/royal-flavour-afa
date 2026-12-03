@@ -228,7 +228,7 @@ export const CustomersPage: React.FC = () => {
                 </span>
                 <p className="mt-1 font-mono text-sm font-bold text-[#0f172a]">{selectedCustomer.phone}</p>
                 <a
-                  href={`https://wa.me/${selectedCustomer.phone.replace(/\D/g, '')}`}
+                  href={`https://api.whatsapp.com/send/?phone=${selectedCustomer.phone.replace(/\D/g, '')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-2 inline-block text-[11px] font-bold text-emerald-600 hover:underline"

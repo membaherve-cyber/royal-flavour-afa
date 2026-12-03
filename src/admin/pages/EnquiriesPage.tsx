@@ -216,7 +216,7 @@ export const EnquiriesPage: React.FC = () => {
 
                 <div className="flex flex-wrap items-center gap-4 text-xs pt-1">
                   <a
-                    href={`https://wa.me/${enq.phone.replace(/\D/g, '')}`}
+                    href={`https://api.whatsapp.com/send/?phone=${enq.phone.replace(/\D/g, '')}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 font-mono font-bold text-emerald-600 hover:underline"
@@ -241,7 +241,7 @@ export const EnquiriesPage: React.FC = () => {
               {/* Actions */}
               <div className="flex items-center gap-2 shrink-0">
                 <a
-                  href={`https://wa.me/${enq.phone.replace(/\D/g, '')}?text=${encodeURIComponent(
+                  href={`https://api.whatsapp.com/send/?phone=${enq.phone.replace(/\D/g, '')}?text=type=phone_number&app_absent=0&text=${encodeURIComponent(
                     `Bonjour ${enq.customerName}, suite à votre demande auprès de Royal Flavor by AFA pour ${enq.eventType}, nous serions ravis d'échanger pour vous établir un devis personnalisé.`
                   )}`}
                   target="_blank"

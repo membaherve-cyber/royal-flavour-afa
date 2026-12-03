@@ -670,7 +670,7 @@ export const QuotationsInvoicesPage: React.FC = () => {
                 Annuler
               </button>
               <a
-                href={`https://wa.me/${whatsappShareDoc.phone.replace(/\D/g, '')}?text=${encodeURIComponent(
+                href={`https://api.whatsapp.com/send/?phone=${whatsappShareDoc.phone.replace(/\D/g, '')}?text=type=phone_number&app_absent=0&text=${encodeURIComponent(
                   getWhatsAppMessage(whatsappShareDoc.ref, whatsappShareDoc.client, whatsappShareDoc.amount, whatsappShareDoc.type)
                 )}`}
                 target="_blank"

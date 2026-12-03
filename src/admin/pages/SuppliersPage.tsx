@@ -275,7 +275,7 @@ export const SuppliersPage: React.FC = () => {
 
               <div className="mt-4 pt-3 border-t border-[#f1f5f9] flex justify-end">
                 <a
-                  href={`https://wa.me/${s.phone.replace(/\D/g, '')}`}
+                  href={`https://api.whatsapp.com/send/?phone=${s.phone.replace(/\D/g, '')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="rounded-xl bg-emerald-50 border border-emerald-300 px-3.5 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 transition-colors"
