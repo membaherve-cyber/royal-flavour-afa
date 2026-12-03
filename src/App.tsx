@@ -31,6 +31,7 @@ import {
   StyleguidePage,
   NotFoundPage,
 } from './pages/SystemAndLegalPages';
+import { AdminApp } from './admin/AdminApp';
 
 const SELECTION_STORAGE_KEY = 'rf_selected_dishes_v2';
 
@@ -137,6 +138,11 @@ export function App() {
   }, []);
 
   const jsonLdString = useMemo(() => JSON.stringify(buildJsonLd()), []);
+
+  // Dedicated Administrative Environment (Logical separation per Section 2)
+  if (pathname === '/admin' || pathname.startsWith('/admin')) {
+    return <AdminApp onExit={() => navigate('/')} />;
+  }
 
   const renderPage = () => {
     switch (pathname) {
