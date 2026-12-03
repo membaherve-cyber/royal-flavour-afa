@@ -10,7 +10,6 @@ import {
   ArrowRight,
   Sparkles,
   Languages,
-  Lock,
 } from 'lucide-react';
 import {
   siteConfig,
@@ -290,26 +289,6 @@ export const Shell: React.FC<ShellProps> = ({
                   </button>
                 </li>
               )}
-
-              {/* Backoffice Login Button */}
-              <li>
-                <a
-                  href="/admin"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/admin');
-                  }}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-serif font-bold uppercase tracking-wider rounded border border-gold/70 transition-all cursor-pointer ${
-                    scrolled
-                      ? 'bg-gold/15 text-brand hover:bg-gold hover:text-brand-dark'
-                      : 'bg-black/50 text-gold hover:bg-gold hover:text-brand-dark shadow-xs'
-                  }`}
-                  title={t('Connexion Backoffice Direction', 'Backoffice Management Login')}
-                >
-                  <Lock className="size-3 text-gold" />
-                  <span>{t('Connexion Admin', 'Admin Login')}</span>
-                </a>
-              </li>
             </ul>
           </nav>
 
@@ -440,20 +419,6 @@ export const Shell: React.FC<ShellProps> = ({
                     </li>
                   );
                 })}
-                <li>
-                  <a
-                    href="/admin"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('/admin');
-                      setMobileMenuOpen(false);
-                    }}
-                    className="flex min-h-12 items-center gap-2 border-b border-gold/40 font-serif text-[15px] font-bold uppercase leading-tight text-gold hover:text-white transition-colors"
-                  >
-                    <Lock className="size-4 text-gold" />
-                    <span>{t('Connexion Backoffice', 'Admin Login')}</span>
-                  </a>
-                </li>
               </ul>
 
               <div className="mt-6 pt-4 border-t border-gold/20">
@@ -853,19 +818,6 @@ export const Shell: React.FC<ShellProps> = ({
                     className="inline-flex items-center transition-colors duration-300 hover:text-gold"
                   >
                     {t('Conditions de réservation', 'Booking Terms')}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/admin"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('/admin');
-                    }}
-                    className="inline-flex items-center gap-1.5 transition-colors duration-300 text-gold hover:text-white font-semibold"
-                  >
-                    <Lock className="size-3 text-gold" />
-                    <span>{t('Connexion Backoffice & Gestion', 'Backoffice & Management Login')}</span>
                   </a>
                 </li>
               </ul>

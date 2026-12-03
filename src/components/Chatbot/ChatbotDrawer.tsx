@@ -257,7 +257,7 @@ export const ChatbotDrawer: React.FC<ChatbotDrawerProps> = ({
                     {t('Assistant Traiteur & Événements', 'Catering & Events Assistant')}
                   </p>
                   <a
-                    href="https://wa.me/237695511534"
+                    href="https://api.whatsapp.com/send/?phone=237695511534&type=phone_number&app_absent=0"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 rounded bg-emerald-600/30 border border-emerald-500/50 px-1.5 py-0.2 text-[9px] font-bold text-emerald-300 hover:bg-emerald-600 hover:text-white transition-colors"
@@ -430,7 +430,7 @@ export const ChatbotDrawer: React.FC<ChatbotDrawerProps> = ({
                         {/* CTA Buttons */}
                         <div className="mt-3 flex flex-col gap-1.5 sm:flex-row">
                           <a
-                            href={`https://wa.me/237695511534?text=${encodeURIComponent(
+                            href={`https://api.whatsapp.com/send/?phone=237695511534&type=phone_number&app_absent=0&text=${encodeURIComponent(
                               `Bonjour Royal Flavor by AFA, je souhaite finaliser ma demande de devis (${m.quoteRecap.referenceCode}) : ${m.quoteRecap.eventType} pour ${m.quoteRecap.guestCount} invités à ${m.quoteRecap.location}.`
                             )}`}
                             target="_blank"
@@ -528,7 +528,7 @@ export const ChatbotDrawer: React.FC<ChatbotDrawerProps> = ({
               {t('Échange direct avec Chef Afah :', 'Direct chat with Chef Afah:')}
             </span>
             <a
-              href="https://wa.me/237695511534"
+              href="https://api.whatsapp.com/send/?phone=237695511534&type=phone_number&app_absent=0"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-600 px-3 py-1 text-[11px] font-bold text-white shadow-sm transition-all hover:bg-emerald-500 hover:scale-105"

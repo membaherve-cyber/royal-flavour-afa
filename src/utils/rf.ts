@@ -171,7 +171,7 @@ export function frTypo(input: string): string {
 export function buildWhatsAppUrl(message: string): string {
   const digits = siteConfig.contact.whatsapp.number.replace(/\D/g, '');
   const encoded = encodeURIComponent(message);
-  return `https://wa.me/${digits}?text=${encoded}`;
+  return `https://api.whatsapp.com/send/?phone=${digits}&type=phone_number&app_absent=0&text=${encoded}`;
 }
 
 export const WHATSAPP_MESSAGES = {
