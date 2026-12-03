@@ -297,7 +297,7 @@ export const WebsiteCmsPage: React.FC = () => {
                 type="text"
                 value={whatsappNumber}
                 onChange={(e) => setWhatsappNumber(e.target.value)}
-                placeholder="237695511534"
+                placeholder="237677915800"
                 className="w-full rounded-xl border border-[#cbd5e1] px-3.5 py-2.5 text-xs text-[#0f172a] font-mono focus:border-[#c99b35] focus:outline-none"
               />
             </div>

@@ -98,7 +98,7 @@ export const INITIAL_WEBSITE_CONTENT: WebsiteContent = {
   contact: {
     primaryPhone: '+237 695 51 15 34',
     secondaryPhone: '+237 677 91 58 00',
-    whatsappNumber: '+237 695 51 15 34',
+    whatsappNumber: '+237 677 91 58 00',
     email: 'contact@royalflavors.cm',
     address: 'Douala & Yaoundé, Cameroun',
     city: 'Douala',

@@ -126,8 +126,8 @@ export const ChatbotDrawer: React.FC<ChatbotDrawerProps> = ({
         role: 'assistant',
         content:
           lang === 'en'
-            ? "Our catering team is available directly at +237 695 51 15 34 for personalized assistance!"
-            : "Notre équipe traiteur reste joignable directement au +237 695 51 15 34 pour vous accompagner !",
+            ? "Our catering team is available directly on WhatsApp at +237 677 91 58 00 or by phone at +237 695 51 15 34 for personalized assistance!"
+            : "Notre équipe traiteur reste joignable directement sur WhatsApp au +237 677 91 58 00 ou par téléphone au +237 695 51 15 34 pour vous accompagner !",
         timestamp: Date.now(),
         provider: 'knowledge_fallback',
       };
@@ -257,11 +257,11 @@ export const ChatbotDrawer: React.FC<ChatbotDrawerProps> = ({
                     {t('Assistant Traiteur & Événements', 'Catering & Events Assistant')}
                   </p>
                   <a
-                    href="https://api.whatsapp.com/send/?phone=237695511534&type=phone_number&app_absent=0"
+                    href="https://api.whatsapp.com/send/?phone=237677915800"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 rounded bg-emerald-600/30 border border-emerald-500/50 px-1.5 py-0.2 text-[9px] font-bold text-emerald-300 hover:bg-emerald-600 hover:text-white transition-colors"
-                    title={t('Joindre directement sur WhatsApp (+237 695 51 15 34)', 'Chat directly on WhatsApp (+237 695 51 15 34)')}
+                    title={t('Joindre directement sur WhatsApp (+237 677 91 58 00)', 'Chat directly on WhatsApp (+237 677 91 58 00)')}
                   >
                     <Phone className="size-2.5" />
                     WhatsApp
@@ -430,7 +430,7 @@ export const ChatbotDrawer: React.FC<ChatbotDrawerProps> = ({
                         {/* CTA Buttons */}
                         <div className="mt-3 flex flex-col gap-1.5 sm:flex-row">
                           <a
-                            href={`https://api.whatsapp.com/send/?phone=237695511534&type=phone_number&app_absent=0&text=${encodeURIComponent(
+                            href={`https://api.whatsapp.com/send/?phone=237677915800&text=${encodeURIComponent(
                               `Bonjour Royal Flavor by AFA, je souhaite finaliser ma demande de devis (${m.quoteRecap.referenceCode}) : ${m.quoteRecap.eventType} pour ${m.quoteRecap.guestCount} invités à ${m.quoteRecap.location}.`
                             )}`}
                             target="_blank"
@@ -528,11 +528,11 @@ export const ChatbotDrawer: React.FC<ChatbotDrawerProps> = ({
               {t('Échange direct avec Chef Afah :', 'Direct chat with Chef Afah:')}
             </span>
             <a
-              href="https://api.whatsapp.com/send/?phone=237695511534&type=phone_number&app_absent=0"
+              href="https://api.whatsapp.com/send/?phone=237677915800"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-600 px-3 py-1 text-[11px] font-bold text-white shadow-sm transition-all hover:bg-emerald-500 hover:scale-105"
-              title={t('Discuter sur WhatsApp (+237 695 51 15 34)', 'Chat on WhatsApp (+237 695 51 15 34)')}
+              title={t('Discuter sur WhatsApp (+237 677 91 58 00)', 'Chat on WhatsApp (+237 677 91 58 00)')}
             >
               <Phone className="size-3" />
               <span>WhatsApp Direct</span>

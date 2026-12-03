@@ -160,15 +160,15 @@ export class HybridAIEngine {
     // 4. Contact & WhatsApp
     if (/(numéro|telephone|téléphone|contact|appeler|joindre|whatsapp|adresse|phone|call)/i.test(q)) {
       return lang === 'en'
-        ? "You can reach Royal Flavor by AFA directly by phone or WhatsApp:\n• Main line / WhatsApp: +237 695 51 15 34\n• Secondary line: +237 677 91 58 00\nOur coordinator Chef Afah is available to discuss your event!"
-        : "Vous pouvez joindre Royal Flavor by AFA par téléphone ou WhatsApp :\n• Ligne principale / WhatsApp : +237 695 51 15 34\n• Ligne secondaire : +237 677 91 58 00\nNotre chargée de réception Chef Afah est à votre écoute pour concrétiser votre projet !";
+        ? "You can reach Royal Flavor by AFA directly on WhatsApp or by phone:\n• WhatsApp Business: +237 677 91 58 00\n• Phone line: +237 695 51 15 34\nOur coordinator Chef Afah is available to discuss your event!"
+        : "Vous pouvez joindre Royal Flavor by AFA directement sur WhatsApp ou par téléphone :\n• WhatsApp Business : +237 677 91 58 00\n• Ligne téléphonique : +237 695 51 15 34\nNotre chargée de réception Chef Afah est à votre écoute pour concrétiser votre projet !";
     }
 
     // 5. Human Handover
     if (/(humain|conseiller|parler à quelqu'un|agent|responsable|directeur|human|representative|speak to someone)/i.test(q)) {
       return lang === 'en'
-        ? "I am glad to connect you with our event director! You can click our direct WhatsApp button or call +237 695 51 15 34 to speak directly with Chef Afah and our hospitality team."
-        : "Je vous mets en contact direct avec notre direction événementielle ! Vous pouvez cliquer sur le lien WhatsApp direct ou appeler au +237 695 51 15 34 pour échanger avec Chef Afah et notre équipe.";
+        ? "I am glad to connect you with our event director! You can click our direct WhatsApp button (+237 677 91 58 00) or call +237 695 51 15 34 to speak directly with Chef Afah and our hospitality team."
+        : "Je vous mets en contact direct avec notre direction événementielle ! Vous pouvez cliquer sur le lien WhatsApp direct (+237 677 91 58 00) ou appeler au +237 695 51 15 34 pour échanger avec Chef Afah et notre équipe.";
     }
 
     return null;
@@ -361,7 +361,7 @@ Core Knowledge:
 - Cuisines: Cameroonian (Ndolé, Poulet DG, Eru & Waterfufu, Poisson braisé, Koki), African, European.
 - Services: Hot & cold buffets, seated table service (Maître d’hôtel & dedicated waitstaff), cocktail receptions, hot meals delivery, banquet equipment rental (tables, chairs, chinaware).
 - PRICING POLICY: Strictly « Sur devis » (Custom quotation). NEVER invent prices, discounts, or fee amounts.
-- Contact: Phone/WhatsApp +237 695 51 15 34 (Main) and +237 677 91 58 00 (Secondary).
+- Contact: WhatsApp Business +237 677 91 58 00, Phone +237 695 51 15 34.
 - Tone: Regal, warm, hospitable, concise, commercially proactive. Help the customer collect details (guest count, date, location, dishes) to request a customized quote.`;
   }
 

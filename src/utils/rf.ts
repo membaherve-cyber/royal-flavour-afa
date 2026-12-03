@@ -169,9 +169,10 @@ export function frTypo(input: string): string {
  * Build WhatsApp deep link (TECH §9.4 & CP §14.3)
  */
 export function buildWhatsAppUrl(message: string): string {
-  const digits = siteConfig.contact.whatsapp.number.replace(/\D/g, '');
+  const digits = (siteConfig.contact.whatsapp.number || '237677915800').replace(/\D/g, '');
   const encoded = encodeURIComponent(message);
-  return `https://api.whatsapp.com/send/?phone=${digits}&type=phone_number&app_absent=0&text=${encoded}`;
+  // Use direct api.whatsapp.com to prevent adblockers or corporate filters from blocking wa.me redirects
+  return `https://api.whatsapp.com/send/?phone=${digits}&text=${encoded}`;
 }
 
 export const WHATSAPP_MESSAGES = {
