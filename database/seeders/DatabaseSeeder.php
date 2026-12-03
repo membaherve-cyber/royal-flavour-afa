@@ -6,38 +6,108 @@ use App\Models\ChatbotKnowledge;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
+/**
+ * Creates one backoffice account per role, each with a unique
+ * cryptographically random password.
+ *
+ * Passwords are printed ONCE to the console during seeding and are
+ * never stored in plain text anywhere. The business owner must save
+ * them immediately. All accounts have must_change_password = true
+ * so each user is prompted to set their own password on first login.
+ */
 final class DatabaseSeeder extends Seeder
 {
+    /** Plaintext passwords collected during seeding, printed at the end. */
+    public static array $credentials = [];
+
     public function run(): void
     {
-        $this->call([
-            BackofficeSeeder::class,
-        ]);
-
-        $this->users();
+        $this->backofficeUsers();
         $this->chatbotKnowledge();
     }
 
-    private function users(): void
+    private function backofficeUsers(): void
     {
-        if (User::where('email', 'admin@royalflavour.cm')->exists()) {
+        if (User::where('email', 'like', '%@royalflavour.cm')->exists()) {
+            $this->command?->warn('Users already exist — skipping account creation.');
             return;
         }
 
-        User::create([
-            'name'     => 'Propriétaire',
-            'email'    => 'admin@royalflavour.cm',
-            'password' => Hash::make('RoyalFlavour2026!'),
-            'role'     => 'owner',
-        ]);
+        $accounts = [
+            ['name' => 'Propriétaire — Direction',       'email' => 'owner@royalflavour.cm',      'role' => 'owner'],
+            ['name' => 'Directeur Général',              'email' => 'manager@royalflavour.cm',    'role' => 'general_manager'],
+            ['name' => 'Comptable',                      'email' => 'comptable@royalflavour.cm',  'role' => 'accountant'],
+            ['name' => 'Responsable Achats',             'email' => 'achats@royalflavour.cm',     'role' => 'procurement_officer'],
+            ['name' => 'Responsable Événements',         'email' => 'evenements@royalflavour.cm', 'role' => 'event_manager'],
+            ['name' => 'Chef de Cuisine',                'email' => 'cuisine@royalflavour.cm',    'role' => 'kitchen_manager'],
+            ['name' => 'Personnel',                      'email' => 'staff@royalflavour.cm',      'role' => 'staff'],
+        ];
 
-        User::create([
-            'name'     => 'Comptable',
-            'email'    => 'comptable@royalflavour.cm',
-            'password' => Hash::make('Compta2026!'),
-            'role'     => 'accountant',
-        ]);
+        foreach ($accounts as [$name, $email, $role]) {
+            $password = $this->generatePassword();
+
+            User::create([
+                'name'     => $name,
+                'email'    => $email,
+                'password' => Hash::make($password),
+                'role'     => $role,
+                'must_change_password' => true,
+            ]);
+
+            self::$credentials[] = ['name' => $name, 'email' => $email, 'role' => $role, 'password' => $password];
+        }
+
+        $this->printCredentials();
+    }
+
+    /**
+     * Cryptographically random 20-character password:
+     * uppercase + lowercase + digits + special characters.
+     */
+    private function generatePassword(): string
+    {
+        $upper  = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+        $lower  = 'abcdefghijkmnpqrstuvwxyz';
+        $digits = '23456789';
+        $special = '!@#$%&*+-=';
+
+        // Guarantee at least one of each type
+        $password = $upper[RandomInt($upper)]
+                  . $lower[RandomInt($lower)]
+                  . $digits[RandomInt($digits)]
+                  . $special[RandomInt($special)];
+
+        // Fill the rest (20 chars total) with a random mix
+        $all = $upper . $lower . $digits . $special;
+        for ($i = strlen($password); $i < 20; $i++) {
+            $password .= $all[RandomInt($all)];
+        }
+
+        return str_shuffle($password);
+    }
+
+    private function printCredentials(): void
+    {
+        $this->command?->warn('');
+        $this->command?->warn('╔══════════════════════════════════════════════════════════════════╗');
+        $this->command?->warn('║  BACKOFFICE ACCOUNTS — SAVE THESE CREDENTIALS NOW                 ║');
+        $this->command?->warn('║  These passwords are shown ONCE and cannot be recovered later.    ║');
+        $this->command?->warn('║  Each user must change their password on first login.             ║');
+        $this->command?->warn('╠══════════════════════════════════════════════════════════════════╣');
+
+        foreach (self::$credentials as $cred) {
+            $this->command?->warn(sprintf(
+                '║  %-28s  %-34s  %s',
+                $cred['role'],
+                $cred['email'],
+                $cred['password'],
+            ));
+        }
+
+        $this->command?->warn('╚══════════════════════════════════════════════════════════════════╝');
+        $this->command?->warn('');
     }
 
     private function chatbotKnowledge(): void
@@ -71,6 +141,10 @@ final class DatabaseSeeder extends Seeder
              'Le règlement d\'acompte s\'effectue après validation de votre devis personnalisé. Contactez-nous sur WhatsApp avec votre référence de dossier.',
              'The deposit is settled after your personalised quotation is validated. Contact us on WhatsApp with your file reference.',
              ['paiement', 'acompte', 'payment', 'mobile money'], 60],
+            ['policy', 'Allergies et régimes alimentaires',
+             'Toute allergie ou contrainte alimentaire doit être signalée lors de la demande de devis. Notre équipe confirmera la faisabilité en cuisine avant validation — l\'assistant ne peut pas garantir une préparation sans allergène.',
+             'Any allergy or dietary requirement must be reported with the quote request. Our team will confirm feasibility in the kitchen before validation — the assistant cannot guarantee allergen-free preparation.',
+             ['allergie', 'allergy', 'végétarien', 'vegetarian', 'vegan', 'halal', 'régime', 'diet'], 35],
         ];
 
         foreach ($entries as [$cat, $title, $fr, $en, $keywords, $priority]) {
@@ -80,5 +154,12 @@ final class DatabaseSeeder extends Seeder
                  'priority' => $priority, 'is_published' => true, 'source' => 'seeded']
             );
         }
+    }
+}
+
+if (! function_exists('RandomInt')) {
+    function RandomInt(string $pool): int
+    {
+        return random_int(0, strlen($pool) - 1);
     }
 }

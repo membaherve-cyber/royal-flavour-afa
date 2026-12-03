@@ -25,6 +25,10 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+
+    // Password change (forced on first login with temporary credentials)
+    Route::get('change-password', [\App\Http\Controllers\Auth\PasswordChangeController::class, 'show'])->name('password.change');
+    Route::post('change-password', [\App\Http\Controllers\Auth\PasswordChangeController::class, 'update'])->name('password.update');
 });
 
 /*
@@ -53,7 +57,7 @@ Route::get('/{any}', function () {
 | ADMIN BACKOFFICE — Business Management & Accounting (sections 3-20)
 |--------------------------------------------------------------------------
 */
-Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () {
+Route::prefix('admin')->name('admin.')->middleware(['auth', \App\Http\Middleware\EnsurePasswordChanged::class])->group(function () {
 
     // ---- Dashboard (section 4) ----
     Route::get('/', [BackofficeController::class, 'dashboard'])->name('dashboard');
